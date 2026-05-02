@@ -1,0 +1,179 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Ar.cshtml";
+}
+<head>
+    <link href="~/Content/css/HomeAr.css" rel="stylesheet" />
+</head>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <video autoplay muted loop playsinline>
+        <source src="~/Content/videos/en/Home/6550419-uhd_3840_2160_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-text">
+        <h1>إنفينيتي <strong>للتدريب الطبي</strong></h1>
+        <p>الارتقاء بالتعليم الطبي والاعتماد المهني</p>
+    </div>
+    <a href="@Url.Action("AboutAr","Home")" class="learn-more-btn">اكتشف المزيد</a>
+</section>
+
+<!-- Disclaimer -->
+<div class="disclaimer-section fade-in">
+    <div class="container">
+        <small>
+            <strong>إخلاء مسؤولية:</strong> يشير الموقع إلى علامات تجارية قد تكون مملوكة لجهات أخرى. لا يُعدّ استخدام هذه العلامات التجارية هنا ادّعاءً بملكيتها من قِبَل شركة إنفينيتي للتدريب الطبي - ذ.م.م - ش.ش.و، ولا يُقصد به الإيحاء بوجود أي ارتباط بين الشركة والمالكين الشرعيين لهذه العلامات.
+        </small>
+    </div>
+</div>
+
+<!-- About Section -->
+<section id="aboutSection" class="about-section-ar">
+    <div class="about-inner-ar">
+
+        <div class="about-title-ar">
+            <h5>عن</h5>
+            <h3>إنفينيتي</h3>
+            <h2>للتدريب الطبي</h2>
+        </div>
+
+        <div class="rotating-images">
+            <img src="~/Content/images/ar/الرئيسية/Nerd 1 (1).png" alt="صورة 1" class="rotating-img active" />
+            <img src="~/Content/images/en/home/3230318.png" alt="صورة 2" class="rotating-img" />
+            <img src="~/Content/images/en/home/6029676.png" alt="صورة 3" class="rotating-img" />
+        </div>
+
+        <p class="about-description-ar">
+            إنفينيتي للتدريب الطبي هي جهة رائدة في تقديم حلول متكاملة لإدارة الفعاليات الطبية والتعليم المعتمد، حيث تمكّن الممارسين الصحيين في دولة الإمارات وخارجها من تطوير مهاراتهم والارتقاء بمستواهم المهني.
+        </p>
+
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services-section">
+    <div class="row g-0">
+        <div class="col-md-6">
+            <div class="service-card">
+                <img src="~/Content/images/ar/الرئيسية/steptodown.com625709 1.jpg" alt="الدورات الطبية">
+                <div class="service-overlay">
+                    <h3>خدمات<br><strong>الدورات الطبية</strong></h3>
+                    <a href="@Url.Action("MedicalCourse", "Home")" class="btn-custom-white">اكتشف المزيد</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="service-card service-card-right">
+                <img src="~/Content/images/ar/الرئيسية/817c4b9a67 1.jpg" alt="الاعتماد المهني">
+                <div class="service-overlay">
+                    <h3>اعتماد CME / CPD<br><strong>المهني</strong></h3>
+                    <a href="@Url.Action("CMECPDAccreditation", "Home")" class="btn-custom-white">اكتشف المزيد</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section">
+    <div class="container-fluid px-0">
+        <div class="row g-0 align-items-center px-4">
+
+            <div class="col-md-6 story-text-col order-md-1 order-1">
+                <h3 class="story-title fade-in">قصتنا:</h3>
+                <p class="story-text fade-in">
+                    بدأت رحلتنا في دولة الإمارات العربية المتحدة، ومنذ ذلك الحين توسّعنا في دول مجلس التعاون الخليجي، بما في ذلك المملكة العربية السعودية وقطر. واليوم، نقدم حلولاً متكاملة لإدارة الفعاليات الطبية وخدمات عالية القيمة في مختلف أنحاء الشرق الأوسط وأفريقيا.
+
+                    يحرص فريقنا المتخصص على تنفيذ كل مشروع بدقة عالية، وتسليمه في الوقت المحدد وضمن الميزانية—بدءًا من الفكرة وحتى التنفيذ الكامل.
+
+                    نضع مؤسستكم في المقام الأول، حيث نعمل على فهم احتياجاتكم وتقديم حلول مخصصة تحقق تأثيرًا ملموسًا وقابلاً للقياس.
+                </p>
+            </div>
+
+            <div class="col-md-6 story-image-col order-md-2 order-2">
+                <img src="~/Content/images/ar/الرئيسية/dea19c4222 1.jpg" class="story-image zoom-in" alt="قصتنا">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section-full">
+    <div class="map-container-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3631.286511075806!2d54.3863830850047!3d24.47552778423696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDI4JzMxLjkiTiA1NMKwMjMnMDMuMSJF!5e0!3m2!1sar!2sae!4v1775130299643!5m2!1sar!2sae"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-button-center">
+        <a href="https://www.google.com/maps?q=24.4755278,54.3841944" target="_blank" class="btn-visit-maps">
+            زورونا على خرائط جوجل
+        </a>
+    </div>
+</section>
+
+<button class="scroll-to-top" id="scrollToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            var images = $('.rotating-img');
+            var current = 0;
+            setInterval(function () {
+                images.removeClass('active');
+                current = (current + 1) % images.length;
+                images.eq(current).addClass('active');
+            }, 1500);
+
+            function checkScroll() {
+                $('.fade-in, .slide-left, .slide-right, .zoom-in').each(function () {
+                    var top = $(this).offset().top;
+                    var bottom = top + $(this).outerHeight();
+                    var vTop = $(window).scrollTop();
+                    var vBottom = vTop + $(window).height();
+                    if (bottom > vTop && top < vBottom) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+            $(window).on('scroll', checkScroll);
+            checkScroll();
+
+            $('a[href^="#"]').on('click', function (e) {
+                e.preventDefault();
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    $('html, body').stop().animate({ scrollTop: target.offset().top - 80 }, 900);
+                }
+            });
+
+            var scrollBtn = $('#scrollToTop');
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 300) scrollBtn.addClass('show');
+                else scrollBtn.removeClass('show');
+            });
+            scrollBtn.on('click', function () {
+                $('html, body').animate({ scrollTop: 0 }, 700);
+            });
+
+            // Footer animation trigger
+            (function () {
+                var footer = document.querySelector('.footer');
+                if (!footer) return;
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            footer.classList.add('footer-visible');
+                            observer.disconnect();
+                        }
+                    });
+                }, { threshold: 0.15 });
+                observer.observe(footer);
+            })();
+
+        });
+    </script>
+}

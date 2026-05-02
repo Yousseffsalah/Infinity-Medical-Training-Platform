@@ -1,0 +1,292 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "سياسة ملفات تعريف الارتباط";
+    ViewBag.EnglishUrl = Url.Action("Cookiespolicy", "Home");
+}
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow-x: hidden;
+    }
+
+    .legal-page-title {
+        color: #005AA9;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        padding: 40px 165px 0 40px;
+        margin-bottom: 10px;
+        text-align: right;
+        direction: rtl;
+        opacity: 0;
+        transform: translateY(-30px) scale(0.97);
+        animation: entranceTitle .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+    }
+
+        .legal-page-title::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(270deg, #005AA9, #C8D952, transparent);
+            border-radius: 2px;
+            margin-top: 10px;
+            margin-right: 0;
+            margin-left: auto;
+            animation: lineGrowRTL 1s cubic-bezier(0.16,1,0.3,1) .85s forwards;
+        }
+
+    .legalcontainer {
+        max-width: 100%;
+        margin-right: 115px;
+        margin-left: 40px;
+        padding: 20px 40px;
+        box-sizing: border-box;
+        text-align: right;
+        direction: rtl;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+        .legalcontainer h3, .legalcontainer h4, .legalcontainer h5 {
+            color: #005AA9;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .legalcontainer h4 {
+            color: #6c757d;
+        }
+
+            .legalcontainer h3.visible, .legalcontainer h4.visible, .legalcontainer h5.visible {
+                animation: slideFromRight .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.9;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(18px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+            .legalcontainer p.visible {
+                animation: fadeUp .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer ul {
+            padding-right: 40px;
+            padding-left: 0;
+            margin-top: 0;
+            margin-bottom: 8px;
+            list-style-position: inside;
+        }
+
+        .legalcontainer li {
+            margin-bottom: 10px;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+            .legalcontainer li.visible {
+                animation: slideFromRight .45s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer a {
+            color: #005AA9;
+            text-decoration: underline;
+        }
+
+    .btn-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        width: 220px;
+        margin-top: 40px;
+        margin-right: 50px;
+        margin-left: 0;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .btn-wrapper.visible {
+            animation: fadeUp .6s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+        }
+
+        .btn-wrapper:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 30px rgba(0,90,169,.25);
+        }
+
+        .btn-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    .btn-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    @@keyframes entranceTitle {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.97);
+        }
+
+        60% {
+            opacity: 1;
+            transform: translateY(4px) scale(1.005);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes slideFromRight {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes lineGrowRTL {
+        to {
+            width: 200px;
+        }
+    }
+
+    @@media (max-width: 1024px) {
+        .legalcontainer {
+            margin-right: 40px;
+            margin-left: 20px;
+        }
+
+        .legal-page-title {
+            padding-right: 60px;
+            padding-left: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .legalcontainer {
+            margin-right: 0;
+            margin-left: 0;
+            padding: 16px 20px;
+        }
+
+        .legal-page-title {
+            padding: 30px 20px 0 20px;
+            font-size: 1.4rem;
+        }
+
+        .legalcontainer ul {
+            padding-right: 24px;
+        }
+
+        .btn-wrapper {
+            margin-right: 20px;
+            width: 180px;
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<h1 class="legal-page-title">سياسة ملفات تعريف الارتباط</h1>
+
+<div class="legalcontainer">
+    <p>تشرح سياسة ملفات تعريف الارتباط هذه كيفية استخدام شركة Infinity Medical Training - L.L.C ("الشركة" أو "نحن" أو "لنا") لملفات تعريف الارتباط والتقنيات المشابهة للتعرف عليك عند زيارة موقعنا الإلكتروني www.infinityedu.com ("المواقع الإلكترونية"). كما تشرح ماهية هذه التقنيات وأسباب استخدامها، فضلاً عن حقوقك في التحكم باستخدامنا لها.</p>
+
+    <h3>ما هي ملفات تعريف الارتباط؟</h3>
+    <p>ملفات تعريف الارتباط هي ملفات بيانات صغيرة تُوضع على جهاز الحاسوب أو الجهاز المحمول الخاص بك عند زيارة موقع إلكتروني. ويستخدمها أصحاب المواقع على نطاق واسع لتمكين مواقعهم من العمل أو تحسين كفاءتها، وكذلك لتوفير معلومات تقارير الاستخدام.</p>
+
+    <h3>لماذا نستخدم ملفات تعريف الارتباط؟</h3>
+    <p>نستخدم ملفات تعريف الارتباط من الطرف الأول والطرف الثالث لأسباب متعددة. يُعدّ بعضها ضرورياً لأسباب تقنية لتشغيل مواقعنا الإلكترونية، ونشير إليها بـ"الأساسية" أو "الضرورية للغاية". كما تتيح لنا ملفات أخرى تتبع اهتمامات مستخدمينا واستهدافها لتعزيز تجربتهم على منصاتنا الإلكترونية.</p>
+
+    <h3>كيف يمكنني التحكم في ملفات تعريف الارتباط؟</h3>
+    <p>يحق لك أن تقرر قبول ملفات تعريف الارتباط أو رفضها. يمكنك ممارسة حقوقك المتعلقة بها عن طريق ضبط تفضيلاتك في مدير موافقة ملفات تعريف الارتباط. لا يمكن رفض ملفات الارتباط الأساسية لكونها ضرورية لتزويدك بالخدمات. يمكنك أيضاً ضبط إعدادات متصفحك لقبول ملفات تعريف الارتباط أو رفضها.</p>
+
+    <h3>ملفات تعريف الارتباط الأساسية للموقع:</h3>
+    <p>هذه الملفات ضرورية لتزويدك بالخدمات المتاحة عبر مواقعنا الإلكترونية واستخدام بعض ميزاتها كالوصول إلى المناطق الآمنة. ومن أمثلتها: ASP.NET_SessionId (تستخدمه المواقع المبنية على .NET للحفاظ على جلسة مجهولة الهوية للمستخدم) و__tlbcpv (يُسجّل الزيارات الفريدة للافتة الموافقة).</p>
+
+    <h3>ملفات تعريف الأداء والوظائف:</h3>
+    <p>تُستخدم هذه الملفات لتحسين أداء مواقعنا ووظائفها، غير أنها ليست ضرورية لاستخدامها. ومع ذلك، قد يتعذّر تشغيل بعض الوظائف (كمقاطع الفيديو) بدونها. ومن أمثلتها: __RequestVerificationToken (ملف حماية من التزوير تُعيّنه تطبيقات الويب المبنية باستخدام تقنيات ASP.NET MVC).</p>
+
+    <h3>ملفات تعريف التحليلات والتخصيص:</h3>
+    <p>تجمع هذه الملفات معلومات تُستخدم إما بصورة مجمّعة لمساعدتنا على فهم كيفية استخدام مواقعنا، أو لقياس مدى فاعلية حملاتنا التسويقية. ومن أمثلتها: _ga (يُسجّل معرّفاً خاصاً لاستخلاص بيانات استخدام الموقع)، و_gid، و_gat#.</p>
+
+    <h3>ماذا عن تقنيات التتبع الأخرى كإشارات الويب؟</h3>
+    <p>ملفات تعريف الارتباط ليست الوسيلة الوحيدة للتعرف على زوار الموقع أو تتبعهم. قد نستخدم تقنيات مشابهة أخرى من حين لآخر، كإشارات الويب (المعروفة أحياناً بـ"بكسلات التتبع" أو "صور GIF الشفافة")، وهي ملفات رسومية صغيرة تحتوي على معرّف فريد يمكّننا من معرفة من زار مواقعنا أو فتح إحدى رسائلنا الإلكترونية.</p>
+
+    <h3>هل تستخدمون ملفات Flash Cookies أو الكائنات المشتركة المحلية؟</h3>
+    <p>قد تستخدم المواقع الإلكترونية ما يُعرف بـ"Flash Cookies" (المعروفة أيضاً بالكائنات المشتركة المحلية أو LSOs) لأغراض متعددة، منها جمع معلومات حول استخدامك لخدماتنا والاحتفاظ بها، ومنع الاحتيال، وغيرها من العمليات التشغيلية للموقع.</p>
+
+    <h3>هل تقدمون إعلانات مستهدفة؟</h3>
+    <p>قد تضع أطراف ثالثة ملفات تعريف ارتباط على جهازك لتقديم إعلانات عبر مواقعنا الإلكترونية. وقد تستخدم هذه الشركات معلومات عن زياراتك لهذه المواقع وغيرها لعرض إعلانات ذات صلة بالمنتجات والخدمات التي قد تهمك.</p>
+
+    <h3>كم مرة ستحدّثون سياسة ملفات تعريف الارتباط؟</h3>
+    <p>قد نحدّث هذه السياسة من وقت لآخر لتعكس التغييرات في ملفات تعريف الارتباط التي نستخدمها، أو لأسباب تشغيلية أو قانونية أو تنظيمية أخرى. لذا، يُرجى مراجعة هذه السياسة بانتظام للبقاء على اطلاع بممارساتنا.</p>
+
+    <h3>أين يمكنني الحصول على مزيد من المعلومات؟</h3>
+    <p>إذا كان لديك أي استفسارات حول استخدامنا لملفات تعريف الارتباط أو التقنيات الأخرى، يُرجى مراسلتنا عبر البريد الإلكتروني على <a href="https://www.infinity-edu.org/" target="_blank">infinityedu</a>.</p>
+</div>
+
+<div class="btn-wrapper" onclick="window.location.href='@Url.Action("Contact","Home")'">
+    <img src="~/Content/images/en/Privacy Policy/53672666065 1.png" alt="تواصل معنا">
+    <div class="btn-text">تواصل معنا</div>
+</div>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>
+        (function () {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+            document.querySelectorAll(
+                '.legalcontainer h3,.legalcontainer h4,.legalcontainer h5,' +
+                '.legalcontainer p,.legalcontainer li,.btn-wrapper'
+            ).forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+}

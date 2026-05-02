@@ -1,0 +1,345 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "سياسة الخصوصية";
+    ViewBag.EnglishUrl = Url.Action("PrivacyPolicy", "Home");
+}
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow-x: hidden;
+    }
+
+    /* ── Page Title ── */
+    .legal-page-title {
+        color: #005AA9;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        padding: 40px 165px 0 40px;
+        margin-bottom: 10px;
+        text-align: right;
+        direction: rtl;
+        opacity: 0;
+        transform: translateY(-30px) scale(0.97);
+        animation: entranceTitle .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+    }
+
+        .legal-page-title::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(270deg, #005AA9, #C8D952, transparent);
+            border-radius: 2px;
+            margin-top: 10px;
+            margin-right: 0;
+            margin-left: auto;
+            animation: lineGrowRTL 1s cubic-bezier(0.16,1,0.3,1) .85s forwards;
+        }
+
+    /* ── Container ── */
+    .legalcontainer {
+        max-width: 100%;
+        margin-right: 115px;
+        margin-left: 40px;
+        padding: 20px 40px;
+        box-sizing: border-box;
+        text-align: right;
+        direction: rtl;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+        /* ── Headings ── */
+        .legalcontainer h3,
+        .legalcontainer h4,
+        .legalcontainer h5 {
+            color: #005AA9;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .legalcontainer h4 {
+            color: #6c757d;
+        }
+
+            .legalcontainer h3.visible,
+            .legalcontainer h4.visible,
+            .legalcontainer h5.visible {
+                animation: slideFromRight .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        /* ── Paragraphs ── */
+        .legalcontainer p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.9;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(18px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+            .legalcontainer p.visible {
+                animation: fadeUp .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        /* ── Lists ── */
+        .legalcontainer ul {
+            padding-right: 40px;
+            padding-left: 0;
+            margin-top: 0;
+            margin-bottom: 8px;
+            list-style-position: inside;
+        }
+
+        .legalcontainer li {
+            margin-bottom: 10px;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+            .legalcontainer li.visible {
+                animation: slideFromRight .45s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer a {
+            color: #005AA9;
+            text-decoration: underline;
+        }
+
+    /* ── Button ── */
+    .btn-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        width: 220px;
+        margin-top: 10px;
+        margin-right: 140px;
+        margin-left: 0;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .btn-wrapper.visible {
+            animation: fadeUp .6s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+        }
+
+        .btn-wrapper:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 30px rgba(0,90,169,.25);
+        }
+
+        .btn-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    .btn-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    /* ── Keyframes ── */
+    @@keyframes entranceTitle {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.97);
+        }
+
+        60% {
+            opacity: 1;
+            transform: translateY(4px) scale(1.005);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes slideFromRight {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes lineGrowRTL {
+        to {
+            width: 200px;
+        }
+    }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .legalcontainer {
+            margin-right: 40px;
+            margin-left: 20px;
+        }
+
+        .legal-page-title {
+            padding-right: 60px;
+            padding-left: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .legalcontainer {
+            margin-right: 0;
+            margin-left: 0;
+            padding: 16px 20px;
+        }
+
+        .legal-page-title {
+            padding: 30px 20px 0 20px;
+            font-size: 1.4rem;
+        }
+
+        .legalcontainer ul {
+            padding-right: 24px;
+        }
+
+        .btn-wrapper {
+            margin-right: 20px;
+            width: 180px;
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<h1 class="legal-page-title">سياسة الخصوصية</h1>
+
+<div class="legalcontainer">
+    <h3>تاريخ السريان: أبريل 2019</h3>
+    <p>تدير شركة Infinity Medical Training - L.L.C ("نحن" أو "لنا") موقع <a href="https://www.infinity-edu.org/" target="_blank">infinityedu</a> الإلكتروني ("الخدمة").</p>
+    <p>تُعلمك هذه الصفحة بسياساتنا المتعلقة بجمع البيانات الشخصية واستخدامها والإفصاح عنها عند استخدامك للخدمة، والخيارات المتاحة لك فيما يتعلق بتلك البيانات.</p>
+    <p>نستخدم بياناتك لتقديم الخدمة وتحسينها. باستخدامك للخدمة، فإنك توافق على جمع المعلومات واستخدامها وفقاً لهذه السياسة.</p>
+
+    <h3>جمع المعلومات واستخدامها</h3>
+    <p>نجمع أنواعاً مختلفة من المعلومات لأغراض متعددة بهدف تقديم خدمتنا وتطويرها.</p>
+
+    <h3>أنواع البيانات المجمَّعة — البيانات الشخصية</h3>
+    <p>أثناء استخدامك للخدمة، قد نطلب منك تزويدنا ببعض المعلومات الشخصية التي يمكن استخدامها للتواصل معك أو التعرف عليك ("البيانات الشخصية"). وقد تشمل هذه المعلومات على سبيل المثال لا الحصر:</p>
+    <ul>
+        <li>عنوان البريد الإلكتروني</li>
+        <li>الاسم الأول واسم العائلة</li>
+        <li>رقم الهاتف</li>
+        <li>العنوان، المنطقة، المحافظة، الرمز البريدي، المدينة</li>
+        <li>ملفات تعريف الارتباط (Cookies) وبيانات الاستخدام</li>
+    </ul>
+
+    <h3>بيانات الاستخدام</h3>
+    <p>قد نجمع أيضاً معلومات حول كيفية الوصول إلى الخدمة واستخدامها ("بيانات الاستخدام"). وقد تتضمن هذه البيانات عنوان بروتوكول الإنترنت الخاص بجهازك (مثل عنوان IP)، ونوع المتصفح وإصداره، والصفحات التي تزورها في خدمتنا، وتاريخ ووقت زيارتك، وبيانات تشخيصية أخرى.</p>
+
+    <h3>بيانات التتبع وملفات تعريف الارتباط</h3>
+    <p>نستخدم ملفات تعريف الارتباط وتقنيات التتبع المشابهة لرصد النشاط على خدمتنا والاحتفاظ ببعض المعلومات. يمكنك توجيه متصفحك لرفض جميع ملفات تعريف الارتباط أو الإشارة عند إرسالها. أمثلة على ملفات تعريف الارتباط التي نستخدمها:</p>
+    <ul>
+        <li>ملفات تعريف الجلسة: نستخدمها لتشغيل خدمتنا.</li>
+        <li>ملفات تعريف التفضيلات: نستخدمها لتذكر تفضيلاتك وإعداداتك المختلفة.</li>
+        <li>ملفات تعريف الأمان: نستخدمها لأغراض أمنية.</li>
+    </ul>
+
+    <h3>استخدام البيانات</h3>
+    <p>تستخدم شركة Infinity Medical Training - LLC البيانات المجمَّعة لأغراض متعددة، منها:</p>
+    <ul>
+        <li>توفير الخدمة وصيانتها</li>
+        <li>إعلامك بأي تغييرات تطرأ على الخدمة</li>
+        <li>تمكينك من المشاركة في الميزات التفاعلية متى اخترت ذلك</li>
+        <li>تقديم دعم العملاء والرعاية اللازمة</li>
+        <li>توفير التحليلات والمعلومات القيّمة لتحسين الخدمة</li>
+        <li>مراقبة استخدام الخدمة</li>
+        <li>رصد المشكلات التقنية والتحقيق فيها ومعالجتها</li>
+    </ul>
+
+    <h3>نقل البيانات</h3>
+    <p>قد يتم نقل معلوماتك، بما فيها البيانات الشخصية، وتخزينها على أجهزة حاسوب خارج ولايتك أو مقاطعتك أو بلدك أو أي اختصاص قضائي حكومي آخر، حيث قد تختلف قوانين حماية البيانات عن تلك المعمول بها في اختصاصك القضائي.</p>
+    <p>إذا كنت خارج الإمارات العربية المتحدة وقررت تزويدنا بمعلوماتك، فيُرجى العلم بأننا ننقل البيانات، بما فيها البيانات الشخصية، إلى الإمارات لمعالجتها هناك.</p>
+
+    <h3>الإفصاح عن البيانات — المتطلبات القانونية</h3>
+    <p>قد تُفصح شركة Infinity Medical Training - L.L.C عن بياناتك الشخصية إذا اعتقدت بحسن نية أن ذلك ضروري من أجل:</p>
+    <ul>
+        <li>الامتثال لالتزام قانوني</li>
+        <li>حماية حقوق أو ممتلكات شركة Infinity Medical Training - LLC والدفاع عنها</li>
+        <li>منع أو التحقيق في أي مخالفات محتملة تتعلق بالخدمة</li>
+        <li>حماية السلامة الشخصية لمستخدمي الخدمة أو الجمهور</li>
+        <li>الحماية من المسؤولية القانونية</li>
+    </ul>
+
+    <h3>أمان البيانات</h3>
+    <p>يُعدّ أمان بياناتك أمراً بالغ الأهمية بالنسبة لنا، غير أنه تجدر الإشارة إلى أنه لا توجد طريقة نقل عبر الإنترنت أو طريقة تخزين إلكترونية آمنة بنسبة 100%. وبينما نسعى جاهدين لاستخدام وسائل مقبولة تجارياً لحماية بياناتك الشخصية، لا يمكننا ضمان أمانها المطلق.</p>
+
+    <h3>مزودو الخدمة</h3>
+    <p>قد نوظّف شركات وأفراداً من أطراف ثالثة لتيسير تقديم خدمتنا، أو تقديمها نيابةً عنا، أو أداء خدمات مرتبطة بها، أو مساعدتنا في تحليل طريقة استخدام خدمتنا. يمكن لهؤلاء الأطراف الثالثة الاطلاع على بياناتك الشخصية فقط لأداء هذه المهام نيابةً عنا، وهم ملزمون بعدم الإفصاح عنها أو استخدامها لأي غرض آخر.</p>
+
+    <h3>التحليلات</h3>
+    <p>قد نستعين بمزودي خدمات من أطراف ثالثة لمراقبة استخدام خدمتنا وتحليله، مثل Google Analytics.</p>
+
+    <h3>الروابط إلى مواقع أخرى</h3>
+    <p>قد تحتوي خدمتنا على روابط لمواقع أخرى لا تديرها نحن. ليس لدينا أي سيطرة على محتوى هذه المواقع أو سياسات الخصوصية أو الممارسات المتبعة فيها، ولا نتحمل أي مسؤولية عنها.</p>
+
+    <h3>خصوصية الأطفال</h3>
+    <p>لا تستهدف خدمتنا أي شخص دون سن 18 عاماً ("الأطفال"). لا نجمع عن قصد معلومات تعريفية شخصية من أي شخص دون سن 18 عاماً.</p>
+
+    <h3>التغييرات على سياسة الخصوصية هذه</h3>
+    <p>قد نحدّث سياسة الخصوصية الخاصة بنا من وقت لآخر. وسنعلمك بأي تغييرات من خلال نشر سياسة الخصوصية الجديدة على هذه الصفحة. يُنصح بمراجعة سياسة الخصوصية هذه دورياً للاطلاع على أي تغييرات.</p>
+
+    <h3>تواصل معنا</h3>
+    <p>إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يُرجى التواصل معنا:</p>
+</div>
+
+<div class="btn-wrapper" onclick="window.location.href='@Url.Action("Contact","Home")'">
+    <img src="~/Content/images/en/Privacy Policy/53672666065 1.png" alt="تواصل معنا">
+    <div class="btn-text">تواصل معنا</div>
+</div>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>
+        (function () {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+            document.querySelectorAll(
+                '.legalcontainer h3,.legalcontainer h4,.legalcontainer h5,' +
+                '.legalcontainer p,.legalcontainer li,.btn-wrapper'
+            ).forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+}

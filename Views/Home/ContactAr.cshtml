@@ -1,0 +1,781 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "اتصل بنا";
+    ViewBag.EnglishUrl = Url.Action("Contact", "Home");
+}
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Alexandria', sans-serif;
+        background: #fff;
+        overflow-x: hidden;
+        direction: rtl;
+    }
+
+    /* ── TOAST ── */
+    .ct-toast {
+        position: fixed;
+        bottom: 32px;
+        left: 32px; /* RTL: right→left */
+        background: #114C8D;
+        color: #fff;
+        padding: 16px 28px;
+        border-radius: 12px;
+        font-size: .9rem;
+        font-weight: 500;
+        box-shadow: 0 12px 40px rgba(17,76,141,.35);
+        z-index: 9999;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .4s, transform .4s;
+        pointer-events: none;
+    }
+
+        .ct-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ct-toast.error {
+            background: #c0392b;
+        }
+
+    /* ── HERO ── */
+    .ct-hero {
+        background: transparent;
+        padding: 100px 80px 80px;
+        position: relative;
+        overflow: hidden;
+        text-align: right;
+    }
+
+    .ct-hero-label {
+        color: #114C8D;
+        font-size: .8rem;
+        font-weight: 500;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp .7s ease forwards .2s;
+    }
+
+    .ct-hero-title {
+        color: #0d3d7a;
+        font-size: clamp(2.5rem,5vw,4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp .7s ease forwards .4s;
+    }
+
+        .ct-hero-title span {
+            color: #114C8D;
+        }
+
+    .ct-hero-sub {
+        color: #4a5568;
+        font-size: 1rem;
+        line-height: 1.8;
+        max-width: 480px;
+        margin-right: 0;
+        margin-left: auto; /* RTL: push to right side */
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp .7s ease forwards .6s;
+    }
+
+    /* ── INFO STRIP ── */
+    .ct-info-strip {
+        display: flex;
+        gap: 0;
+        background: #f7f9fc;
+        border-bottom: 1px solid #e8edf5;
+        overflow: hidden;
+    }
+
+    .ct-info-item {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 28px 40px;
+        border-left: 1px solid #e8edf5; /* RTL: right→left */
+        border-right: none;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .6s ease, transform .6s ease, background .3s;
+    }
+
+        .ct-info-item:last-child {
+            border-left: none;
+        }
+
+        .ct-info-item:hover {
+            background: #fff;
+        }
+
+        .ct-info-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .ct-info-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #114C8D;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .ct-info-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+        }
+
+    .ct-info-label {
+        font-size: .72rem;
+        font-weight: 600;
+        color: #114C8D;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 3px;
+    }
+
+    .ct-info-value {
+        font-size: .9rem;
+        color: #444;
+        font-weight: 400;
+    }
+
+    /* ── MAIN ── */
+    .ct-main {
+        display: flex;
+        min-height: 600px;
+    }
+
+    .ct-side {
+        width: 380px;
+        flex-shrink: 0;
+        background: linear-gradient(160deg,#0d3d7a 0%,#114C8D 100%);
+        padding: 60px 48px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .ct-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+    .ct-side-heading {
+        color: #fff;
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 12px;
+        opacity: 0;
+        transform: translateX(30px); /* RTL: -30→+30 */
+        transition: opacity .7s ease, transform .7s ease;
+        position: relative;
+    }
+
+        .ct-side-heading.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    .ct-side-desc {
+        color: rgba(255,255,255,.65);
+        font-size: .88rem;
+        line-height: 1.8;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateX(30px);
+        transition: opacity .7s ease .15s, transform .7s ease .15s;
+        position: relative;
+    }
+
+        .ct-side-desc.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    .ct-side-line {
+        width: 0;
+        height: 2px;
+        background: rgba(255,255,255,.3);
+        margin-bottom: 40px;
+        transition: width 1s ease .3s;
+        position: relative;
+    }
+
+        .ct-side-line.visible {
+            width: 100%;
+        }
+
+    .ct-side-links {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: relative;
+    }
+
+    .ct-side-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: rgba(255,255,255,.8);
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 400;
+        opacity: 0;
+        transform: translateX(20px); /* RTL */
+        transition: opacity .5s ease, transform .5s ease, color .3s;
+    }
+
+        .ct-side-link:hover {
+            color: #fff;
+            transform: translateX(-6px) !important;
+        }
+        /* RTL: +6→-6 */
+        .ct-side-link.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    .ct-side-link-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.4);
+        flex-shrink: 0;
+        transition: background .3s, transform .3s;
+    }
+
+    .ct-side-link:hover .ct-side-link-dot {
+        background: #fff;
+        transform: scale(1.4);
+    }
+
+    /* ── FORM ── */
+    .ct-form-wrap {
+        flex: 1;
+        padding: 60px 80px;
+        background: #fff;
+    }
+
+    .ct-form-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #0d3d7a;
+        margin-bottom: 6px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .6s ease, transform .6s ease;
+    }
+
+        .ct-form-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .ct-form-subtitle {
+        color: #6c757d;
+        font-size: .9rem;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .6s ease .1s, transform .6s ease .1s;
+    }
+
+        .ct-form-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .ct-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 28px;
+    }
+
+    .ct-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .5s ease, transform .5s ease;
+    }
+
+        .ct-field.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ct-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .ct-field label {
+            font-size: .78rem;
+            font-weight: 600;
+            color: #114C8D;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: right;
+        }
+
+        .ct-field input, .ct-field textarea {
+            border: 1.5px solid #e0e8f0;
+            border-radius: 10px;
+            padding: 13px 16px;
+            font-size: .92rem;
+            font-family: 'Alexandria', sans-serif;
+            color: #222;
+            background: #f8fafd;
+            outline: none;
+            text-align: right;
+            transition: border-color .3s, background .3s, box-shadow .3s;
+        }
+
+            .ct-field input:focus, .ct-field textarea:focus {
+                border-color: #114C8D;
+                background: #fff;
+                box-shadow: 0 0 0 4px rgba(17,76,141,.08);
+            }
+
+        .ct-field textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+    .ct-submit-wrap {
+        margin-top: 28px;
+        text-align: right;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .5s ease, transform .5s ease;
+    }
+
+        .ct-submit-wrap.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    .ct-submit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #114C8D;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 44px;
+        font-size: .95rem;
+        font-weight: 600;
+        font-family: 'Alexandria', sans-serif;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: background .3s, transform .2s, box-shadow .3s;
+        letter-spacing: .5px;
+        flex-direction: row-reverse; /* RTL: arrow on left */
+    }
+
+        .ct-submit-btn:hover {
+            background: #0a2f60;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(17,76,141,.35);
+        }
+
+        .ct-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .ct-submit-btn .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.4);
+            transform: scale(0);
+            animation: rippleAnim .6s linear;
+            pointer-events: none;
+        }
+
+    .ct-submit-arrow {
+        width: 18px;
+        height: 18px;
+        transition: transform .3s;
+        transform: scaleX(-1); /* RTL: flip arrow */
+    }
+
+    .ct-submit-btn:hover .ct-submit-arrow {
+        transform: scaleX(-1) translateX(4px);
+    }
+
+    /* ── MAP ── */
+    .map-section-full {
+        width: 100%;
+        position: relative;
+        margin-top: 60px;
+    }
+
+    .map-container-full {
+        width: 100%;
+        height: 600px;
+        position: relative;
+    }
+
+        .map-container-full iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+        }
+
+    .map-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .btn-visit-maps {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #114C8D;
+        color: white;
+        padding: 12px 32px;
+        border-radius: 60px;
+        text-decoration: none;
+        font-weight: 450;
+        font-size: 1.2rem;
+        font-family: 'Alexandria', sans-serif;
+        transition: all .3s ease;
+        box-shadow: 0 6px 10px rgba(0,0,0,.2);
+        border: none;
+        cursor: pointer;
+    }
+
+        .btn-visit-maps:hover {
+            background: #C8D952;
+            color: #114C8D;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.3);
+            text-decoration: none;
+        }
+
+    @@keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes rippleAnim {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+
+    @@media (max-width:1024px) {
+        .ct-main {
+            flex-direction: column;
+        }
+
+        .ct-side {
+            width: 100%;
+            padding: 50px 40px;
+        }
+
+        .ct-form-wrap {
+            padding: 50px 40px;
+        }
+
+        .ct-hero {
+            padding: 80px 40px 60px;
+        }
+
+        .map-container-full {
+            height: 500px;
+        }
+    }
+
+    @@media (max-width:768px) {
+        .ct-info-strip {
+            flex-direction: column;
+        }
+
+        .ct-info-item {
+            border-left: none;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .ct-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ct-form-wrap {
+            padding: 40px 20px;
+        }
+
+        .ct-hero {
+            padding: 60px 20px 50px;
+        }
+
+        .map-container-full {
+            height: 450px;
+        }
+    }
+
+    @@media (max-width:480px) {
+        .map-container-full {
+            height: 400px;
+        }
+
+        .btn-visit-maps {
+            padding: 10px 28px;
+            font-size: .9rem;
+        }
+    }
+</style>
+
+<div class="ct-hero">
+    <p class="ct-hero-label">إنفينيتي للتدريب الطبي</p>
+    <h1 class="ct-hero-title">تواصل <span>معنا</span></h1>
+    <p class="ct-hero-sub">
+        نرد على جميع الاستفسارات خلال 24 ساعة في أيام العمل.<br>
+        نحن متاحون من الاثنين إلى السبت، من 9 صباحاً حتى 6 مساءً.
+    </p>
+</div>
+
+<div class="ct-info-strip">
+    <div class="ct-info-item">
+        <div class="ct-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
+        </div>
+        <div>
+            <div class="ct-info-label">البريد الإلكتروني</div>
+            <div class="ct-info-value">info@infinity-edu.org</div>
+        </div>
+    </div>
+    <div class="ct-info-item">
+        <div class="ct-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" /></svg>
+        </div>
+        <div>
+            <div class="ct-info-label">الموقع</div>
+            <div class="ct-info-value">أبوظبي، الإمارات العربية المتحدة</div>
+        </div>
+    </div>
+    <div class="ct-info-item">
+        <div class="ct-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg>
+        </div>
+        <div>
+            <div class="ct-info-label">ساعات العمل</div>
+            <div class="ct-info-value">الاثنين – السبت، 9 ص – 6 م</div>
+        </div>
+    </div>
+</div>
+
+<div class="ct-main">
+    <div class="ct-side">
+        <div>
+            <h2 class="ct-side-heading">لنبدأ محادثة</h2>
+            <p class="ct-side-desc">
+                سواء كنت مختصاً في الرعاية الصحية أو مؤسسة أو شريكاً — نحن هنا لمساعدتك على النمو.
+            </p>
+            <div class="ct-side-line"></div>
+            <div class="ct-side-links">
+                <a href="@Url.Action("EducationAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> التعليم ومنصة LMS
+                </a>
+                <a href="@Url.Action("CMECPDAccreditationAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> اعتماد CME / CPD
+                </a>
+                <a href="@Url.Action("MedicalCourseAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> الدورات الطبية
+                </a>
+                <a href="@Url.Action("MedicalContentAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> المحتوى الطبي
+                </a>
+                <a href="@Url.Action("MedicalWritingAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> الكتابة الطبية
+                </a>
+                <a href="@Url.Action("JournalSubscriptionsAr","Home")" class="ct-side-link">
+                    <span class="ct-side-link-dot"></span> اشتراكات المجلات
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="ct-form-wrap">
+        <h3 class="ct-form-title">أرسل لنا رسالة</h3>
+        <p class="ct-form-subtitle">املأ النموذج أدناه وسنتواصل معك في أقرب وقت.</p>
+
+        <form id="ContactForm" novalidate>
+            <div class="ct-form-grid">
+                <div class="ct-field">
+                    <label for="FullName">الاسم الكامل *</label>
+                    <input type="text" id="FullName" name="FullName" placeholder="الاسم الكامل" required />
+                </div>
+                <div class="ct-field">
+                    <label for="Email">البريد الإلكتروني *</label>
+                    <input type="email" id="Email" name="Email" placeholder="البريد الإلكتروني" required />
+                </div>
+                <div class="ct-field">
+                    <label for="Phone">الهاتف *</label>
+                    <input type="text" id="Phone" name="Phone" placeholder="رقم الهاتف" required />
+                </div>
+                <div class="ct-field">
+                    <label for="Subject">الموضوع *</label>
+                    <input type="text" id="Subject" name="Subject" placeholder="كيف يمكننا مساعدتك؟" required />
+                </div>
+                <div class="ct-field full">
+                    <label for="Message">الرسالة *</label>
+                    <textarea id="Message" name="Message" placeholder="اكتب رسالتك هنا..." required></textarea>
+                </div>
+            </div>
+            <div class="ct-submit-wrap">
+                <button type="button" class="ct-submit-btn" onclick="onSubmit(this)">
+                    إرسال الرسالة
+                    <svg class="ct-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<section class="map-section-full">
+    <div class="map-container-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3631.286511075806!2d54.3863830850047!3d24.47552778423696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDI4JzMxLjkiTiA1NMKwMjMnMDMuMSJF!5e0!3m2!1sar!2sae!4v1775130299643!5m2!1sar!2sae"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-overlay">
+            <a href="https://www.google.com/maps?q=24.4755278,54.3841944" target="_blank" class="btn-visit-maps">
+                زورونا على خرائط جوجل
+            </a>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("footerAr")
+
+<div class="ct-toast" id="ctToast"></div>
+
+@section scripts {
+    <script>(function () {
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(
+        '.ct-info-item, .ct-side-heading, .ct-side-desc, .ct-side-line, ' +
+        '.ct-form-title, .ct-form-subtitle, .ct-field, .ct-submit-wrap'
+    ).forEach(function (el) { io.observe(el); });
+
+    document.querySelectorAll('.ct-info-item').forEach(function (el, i) {
+        el.style.transitionDelay = (i * 0.1) + 's';
+    });
+    document.querySelectorAll('.ct-side-link').forEach(function (el, i) {
+        el.style.transitionDelay = (0.3 + i * 0.1) + 's';
+        io.observe(el);
+    });
+    document.querySelectorAll('.ct-field').forEach(function (el, i) {
+        el.style.transitionDelay = (0.05 * i) + 's';
+    });
+
+    document.querySelectorAll('.ct-submit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            var r = document.createElement('span');
+            r.classList.add('ripple');
+            var rect = btn.getBoundingClientRect();
+            var size = Math.max(rect.width, rect.height);
+            r.style.cssText = 'width:' + size + 'px;height:' + size + 'px;' +
+                'left:' + (e.clientX - rect.left - size / 2) + 'px;' +
+                'top:' + (e.clientY - rect.top - size / 2) + 'px;';
+            btn.appendChild(r);
+            setTimeout(function () { r.remove(); }, 700);
+        });
+    });
+
+    function showToast(msg, isError) {
+        var t = document.getElementById('ctToast');
+        t.textContent = msg;
+        t.className = 'ct-toast' + (isError ? ' error' : '') + ' show';
+        setTimeout(function () { t.className = 'ct-toast'; }, 4000);
+    }
+
+    window.onSubmit = function (btn) {
+        var fields = ['FullName', 'Email', 'Phone', 'Subject', 'Message'];
+        for (var i = 0; i < fields.length; i++) {
+            var f = document.getElementById(fields[i]);
+            if (!f.value.trim()) {
+                f.focus(); f.style.borderColor = '#e74c3c';
+                setTimeout(function () { f.style.borderColor = ''; }, 2000);
+                return;
+            }
+        }
+        btn.disabled = true;
+        btn.innerHTML = 'جارٍ الإرسال...';
+        fetch('/Home/SubmitForm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                FullName: document.getElementById('FullName').value,
+                Email:    document.getElementById('Email').value,
+                Phone:    document.getElementById('Phone').value,
+                Subject:  document.getElementById('Subject').value,
+                Message:  document.getElementById('Message').value
+            })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (data.success) {
+                window.location.href = '/Home/contact_success_msg';
+            } else {
+                showToast('حدث خطأ ما. يرجى المحاولة مجدداً.', true);
+                btn.disabled = false;
+                btn.innerHTML = 'إرسال الرسالة <svg class="ct-submit-arrow" style="transform:scaleX(-1)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+            }
+        })
+        .catch(function () {
+            showToast('خطأ في الشبكة. يرجى التحقق من اتصالك.', true);
+            btn.disabled = false;
+        });
+    };
+})();</script>
+}

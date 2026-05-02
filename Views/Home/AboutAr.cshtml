@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "من نحن";
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+}
+
+<link rel="stylesheet" href="~/Content/css/AboutAr.css" />
+
+<div class="about-page">
+
+    <!-- Header Section -->
+    <div class="about-header anim">
+        <p class="about-label">عن</p>
+        <h2 class="about-title">
+            <span class="about-title-light">إنفينيتي</span>
+            <span class="about-title-bold"> للتدريب الطبي</span>
+        </h2>
+    </div>
+
+    <!-- Introduction Paragraph -->
+    <div class="intro-paragraph anim">
+        <p class="intro-text">
+            إنفينيتي للتدريب الطبي هي شريك موثوق يقدم حلولاً متكاملة لإدارة الفعاليات الطبية، وتطوير المحتوى الطبي المتميز، وخدمات الاعتماد، ودعم النشر العلمي.
+
+            نُمكّن الممارسين الصحيين، والمؤسسات الطبية، والجهات الأكاديمية من خلال حلول متكاملة تعزز المعرفة، وتزيد من الانتشار، وتحقق تأثيرًا ملموسًا.
+        </p>
+    </div>
+
+    <div class="video-container anim">
+        <video autoplay muted loop playsinline class="about-video">
+            <source src="~/Content/videos/ar/About Us/Comp3_3.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </div>
+
+    <div class="fullwidth-strip">
+        <img src="~/Content/images/ar/من نحن/2222.jpg" alt="تخصص" />
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="vision-mission-row">
+
+        <!-- Vision -->
+        <div class="vm-card anim-right">
+            <img src="~/Content/images/ar/من نحن/steptodown.com726264 1.jpg" alt="صورة الرؤية" class="vm-img" />
+            <div class="vm-overlay vm-overlay--white">
+                <h3 class="vm-title">رؤيتنا:</h3>
+                <p class="vm-text">
+                    أن نكون الشريك الرائد في إدارة الفعاليات الطبية المتكاملة، والتعليم المعتمد، والنشر العلمي.  نُمكّن الممارسين الصحيين من خلال حلول مبتكرة وموثوقة وذات تأثير عالٍ، مدفوعة بالتميّز والدقة ونجاح عملائنا.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mission -->
+        <div class="vm-card anim-left">
+            <img src="~/Content/images/ar/من نحن/steptodown.com331427 1.jpg" alt="صورة الرسالة" class="vm-img" />
+            <div class="vm-overlay vm-overlay--blue">
+                <h3 class="vm-title">رسالتنا:</h3>
+                <p class="vm-text">
+                    تقديم إدارة سلسة للفعاليات الطبية، وتعليم معتمد عالي الجودة، ونشر علمي موثوق.  من خلال حلول مبتكرة ومرتكزة على تحقيق الأثر، نُمكّن الممارسين الصحيين والمؤسسات الطبية من تحقيق التميز ودفع تقدم ملموس في قطاع الرعاية الصحية على مستوى العالم.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Values Title -->
+    <h3 class="values-title anim">قيمنا:</h3>
+
+    <!-- Values Video -->
+    <div class="video-container anim">
+        <video autoplay muted loop playsinline class="about-video">
+            <source src="~/Content/videos/ar/About Us/our values AR.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </div>
+
+    <div class="fullwidth-strip">
+        <img src="~/Content/images/ar/من نحن/steptodown.com283323 1 (1).jpg" alt="صورة كاملة العرض" />
+    </div>
+
+    <!-- Values Text -->
+    <div class="values-text anim">
+        <p>
+            في إنفينيتي للتدريب الطبي نحن شريك موثوق في إدارة الفعاليات الطبية الشاملة، والتعليم المعتمد، وحلول التطوير المهني للممارسين الصحيين في دول مجلس التعاون الخليجي وخارجها
+        </p>
+        <p>
+            يعمل فريقنا باستمرار على دمج أحدث برامج التدريب في التخصصات الطبية مع مسارات تعليمية مخصصة، لدعم جميع الممارسين الصحيين—من المتدربين إلى كبار الأطباء—لتحقيق التميز المهني.
+        </p>
+        <p>
+            من خلال منصتنا الرقمية المبتكرة، نقدم وحدات تعليم طبي مستمر (CME) معتمدة وبرامج تعلم إلكتروني، بينما تخلق خدماتنا المتكاملة لإدارة الفعاليات تجارب مؤثرة للمؤسسات والممارسين الصحيين.
+        </p>
+        <p>
+            نحن نجمع بين التعليم والفعاليات والتطوير المهني لتمكين الممارسين الصحيين ومساعدتهم على تحقيق أقصى إمكاناتهم—لأنه في إنفينيتي للتدريب الطبي، نمنح أحلامك أجنحة لتنطلق.
+        </p>
+    </div>
+
+</div>
+
+@Html.Partial("~/Views/Home/footerAr.cshtml")
+
+@section scripts {
+    <script>(function () {
+            var targets = document.querySelectorAll('.anim, .anim-left, .anim-right');
+
+            if (!targets.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                targets.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            targets.forEach(function (el) { observer.observe(el); });
+        })();</script>
+}

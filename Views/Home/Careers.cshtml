@@ -1,0 +1,425 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+    ViewBag.title = "Careers";
+    ViewBag.ArabicUrl = Url.Action("CareersAr", "Home");
+}
+
+<style>
+:root {
+    --primary: #005AA9;
+    --bg-section: #f2f2f2;
+    --radius: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    margin: 0; padding: 0;
+    overflow-x: hidden;
+    direction: ltr;
+}
+
+.intro-text {
+    text-align: left;
+    padding: 30px 100px 0 100px;
+    font-size: 20px;
+    color: #6c757d;
+    margin-bottom: 30px;
+    margin-top: -10px;
+    opacity: 0;
+    animation: fadeInUp .7s cubic-bezier(.2,.9,.4,1.1) .1s forwards;
+}
+.intro-text::after {
+    content: '';
+    display: block; width: 0; height: 4px;
+    background: linear-gradient(90deg, #005AA9, #C8D952, transparent);
+    border-radius: 2px; margin-top: 18px;
+    animation: lineGrow .9s cubic-bezier(.16,1,.3,1) .75s forwards;
+}
+
+.form-container {
+    width: 100%;
+    padding: 0 40px 40px 40px;
+}
+
+.form-section {
+    background-color: var(--bg-section);
+    border-radius: var(--radius);
+    padding: 25px 40px;
+    margin-bottom: 0;         
+    border-bottom: none;
+}
+.form-section + .form-section {
+    border-top: 1px solid #e0e0e0;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+.form-section:first-of-type {
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #6c757d;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 42px; height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: drawLine .6s cubic-bezier(.2,.9,.4,1.1) .4s forwards;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex; flex-direction: column; gap: 6px;
+    opacity: 0; transform: translateY(14px);
+    animation: fadeUpField .5s cubic-bezier(.2,.9,.4,1.1) forwards;
+}
+.form-row .form-group:nth-child(1) { animation-delay: .22s; }
+.form-row .form-group:nth-child(2) { animation-delay: .30s; }
+.form-row:nth-of-type(2) .form-group:nth-child(1) { animation-delay: .30s; }
+.form-row:nth-of-type(2) .form-group:nth-child(2) { animation-delay: .38s; }
+
+.form-label {
+    font-size: 12px; margin-bottom: 5px;
+    color: #6c757d; display: block;
+    text-align: left;
+}
+.form-control, .form-select {
+    border-radius: var(--radius);
+    border: 1px solid #005AAd;
+    padding: 10px 14px; font-size: 14px;
+    width: 100%; text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,90,169,.1);
+    outline: none;
+}
+
+/* ── UPLOAD ROW — CV centered, Cover Letter centered ── */
+.upload-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+
+    margin-top: 24px;
+    flex-wrap: wrap;
+    opacity: 0; transform: translateY(14px);
+    animation: fadeUpField .5s cubic-bezier(.2,.9,.4,1.1) .40s forwards;
+}
+.upload-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 160px;
+}
+
+.submit-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+    opacity: 0; transform: translateY(14px);
+    animation: fadeUpField .5s cubic-bezier(.2,.9,.4,1.1) .52s forwards;
+}
+
+.upload-btn, .submit-btn {
+    padding: 10px 24px; 
+    border-radius: 60px;
+    font-size: 14px; font-weight: 500;
+    border: 1px solid var(--primary);
+    cursor: pointer; position: relative; overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    transition: background-color .3s, color .3s;
+}
+.btn-with-bg { background-color: var(--primary); color: white; }
+.btn-with-bg:hover { background-color: white; color: var(--primary); }
+.upload-btn-light {
+    background-color: rgba(0,0,0,.05);
+    color: var(--primary); border: 1px solid var(--primary);
+}
+.upload-btn-light:hover { background-color: var(--primary); color: white; }
+.submit-btn { padding: 12px 48px; font-size: 15px; }
+
+.action-links {
+    font-size: 12px; color: var(--primary);
+    text-align: center; margin-top: 4px;
+}
+.action-links a { margin: 0 6px; color: var(--primary); }
+.file-name-display {
+    font-size: 13px; color: #6c757d;
+    margin-top: 4px; font-weight: 500; text-align: center;
+}
+
+/* ── FOOTER IMAGE ── */
+.career-footer-image {
+    width: 100vw; display: block; margin-top: 30px;
+    opacity: 0;
+    animation: fadeInUp .7s cubic-bezier(.2,.9,.4,1.1) .5s forwards;
+}
+
+/* ── SPINNER ── */
+.spinner {
+    display: inline-block; width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle; margin-right: 7px;
+}
+.ripple {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    transform: scale(0);
+    animation: rippleEffect .6s linear;
+    pointer-events: none;
+}
+
+/* ── SECTION ANIMATION ── */
+.form-section {
+    opacity: 0;
+    animation: fadeInUp .7s cubic-bezier(.2,.9,.4,1.1) forwards;
+}
+.form-section:nth-of-type(1) { animation-delay: .18s; }
+.form-section:nth-of-type(2) { animation-delay: .28s; }
+
+/* ── INTRO SECTION ANIMATION ── */
+.intro-text {
+    opacity: 0;
+    animation: fadeInUp .7s cubic-bezier(.2,.9,.4,1.1) .1s forwards;
+}
+
+@@keyframes fadeInUp    { 0%{opacity:0;transform:translateY(28px);} 100%{opacity:1;transform:translateY(0);} }
+@@keyframes fadeUpField { 0%{opacity:0;transform:translateY(14px);} 100%{opacity:1;transform:translateY(0);} }
+@@keyframes fadeInBtn   { 0%{opacity:0;transform:scale(.96);}       100%{opacity:1;transform:scale(1);}       }
+@@keyframes drawLine    { 0%{transform:scaleX(0);}                   100%{transform:scaleX(1);}                }
+@@keyframes spin        { to{transform:rotate(360deg);}                                                           }
+@@keyframes rippleEffect{ to{transform:scale(4);opacity:0;}                                                       }
+@@keyframes lineGrow    { to{width:200px;}                                                                        }
+
+@@media(prefers-reduced-motion:reduce){
+    .intro-text,.form-section,.career-footer-image,
+    .form-group,.upload-row,.submit-wrap{
+        animation:none!important;opacity:1!important;transform:none!important;
+    }
+}
+@@media(max-width:768px){
+    .intro-text { padding: 20px 24px 0 24px; font-size:17px; }
+    .form-container { padding: 0 16px 30px 16px; }
+    .form-row { grid-template-columns:1fr; }
+    .form-section { padding: 20px 18px; }
+    .upload-row { gap: 30px; }
+}
+@@media(max-width:480px){
+    .intro-text { font-size:15px; padding: 16px 16px 0 16px; }
+    .upload-row { flex-direction: column; align-items: center; }
+}
+</style>
+
+<div class="intro-text">
+    <p>
+        If our company sounds as exciting to you as it does to us, plus you enjoy providing friendly services,
+        work in a precise and structured manner, we would like to hear from you..
+    </p>
+</div>
+
+<div class="form-container">
+    <form id="careerForm">
+
+        <div class="form-section">
+            <div class="section-title">Personal Information</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName" class="form-label">First Name *</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="First name" required />
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="form-label">Last Name *</label>
+                    <input type="text" class="form-control" id="lastName" placeholder="Last name" required />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gender" class="form-label">Gender *</label>
+                    <select class="form-select" id="gender" required>
+                        <option value="">--select--</option>
+                        <option value="MALE">MALE</option>
+                        <option value="FEMALE">FEMALE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maritalStatus" class="form-label">Marital Status *</label>
+                    <select class="form-select" id="maritalStatus" required>
+                        <option value="">--select--</option>
+                        <option value="Married">Married</option>
+                        <option value="Single">Single</option>
+                        <option value="Divorced">Divorced</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-title">Contact Information</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="email" placeholder="Email" required />
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber" class="form-label">Phone Number *</label>
+                    <input type="tel" class="form-control" id="phoneNumber" placeholder="Phone" required />
+                </div>
+            </div>
+
+            <div class="upload-row">
+                <div class="upload-item">
+                    <input type="file" id="fileInputCV" name="cv" style="display:none" />
+                    <button type="button" class="btn-with-bg upload-btn" id="uploadButtonCV">Upload CV</button>
+                    <div class="file-name-display d-none" id="cvFileName"></div>
+                    <div class="action-links d-none" id="cvActions">
+                        <a href="#" id="cvReplaceLink">Replace</a>
+                        <a href="#" id="cvRemoveLink">Remove</a>
+                    </div>
+                </div>
+                <div class="upload-item">
+                    <input type="file" id="fileInputCL" name="cover-letter" style="display:none" />
+                    <button type="button" class="btn-with-bg upload-btn upload-btn-light" id="uploadButtonCL">Upload Cover Letter</button>
+                    <div class="file-name-display d-none" id="clFileName"></div>
+                    <div class="action-links d-none" id="clActions">
+                        <a href="#" id="clReplaceLink">Replace</a>
+                        <a href="#" id="clRemoveLink">Remove</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-wrap">
+                <button type="button" class="btn-with-bg submit-btn" onclick="validateAndSubmit()">Submit</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<img src="~/Content/images/en/careers/business-partners-handshake-global-corporate-with-technology-concept 1.png"
+     alt="Career Background" class="career-footer-image" />
+
+@Html.Partial("footer")
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+var CVPath = null;
+var CoverletterPath = null;
+var isUploadingCV = false;
+var isUploadingCL = false;
+
+function addRipple(btn, event) {
+    var r = document.createElement('span'); r.classList.add('ripple');
+    var rect = btn.getBoundingClientRect(); var size = Math.max(rect.width, rect.height);
+    r.style.width = r.style.height = size + 'px';
+    r.style.left = (event.clientX - rect.left - size/2) + 'px';
+    r.style.top  = (event.clientY - rect.top  - size/2) + 'px';
+    btn.appendChild(r); setTimeout(function(){ r.remove(); }, 600);
+}
+
+$('#uploadButtonCV').click(function(e){ addRipple(this,e); $('#fileInputCV').click(); });
+$('#uploadButtonCL').click(function(e){ addRipple(this,e); $('#fileInputCL').click(); });
+
+$('#fileInputCV').change(function(){
+    if(!this.files||!this.files.length) return;
+    var file=this.files[0]; CVPath=null; isUploadingCV=true; setSubmitState(false);
+    showFile('cv',file.name);
+    uploadFile(file,'cv',function(ok){ isUploadingCV=false; if(!ok){ resetUpload('cv'); } setSubmitState(true); });
+});
+$('#fileInputCL').change(function(){
+    if(!this.files||!this.files.length) return;
+    var file=this.files[0]; CoverletterPath=null; isUploadingCL=true; setSubmitState(false);
+    showFile('cl',file.name);
+    uploadFile(file,'cover',function(ok){ isUploadingCL=false; if(!ok){ resetUpload('cl'); } setSubmitState(true); });
+});
+
+function showFile(type,name){
+    if(type==='cv'){ $('#uploadButtonCV').hide(); $('#cvFileName').text(name).removeClass('d-none'); $('#cvActions').removeClass('d-none'); }
+    else           { $('#uploadButtonCL').hide(); $('#clFileName').text(name).removeClass('d-none'); $('#clActions').removeClass('d-none'); }
+}
+function resetUpload(type){
+    if(type==='cv'){ $('#fileInputCV').val(''); CVPath=null; $('#cvFileName').addClass('d-none').text(''); $('#cvActions').addClass('d-none'); $('#uploadButtonCV').show(); }
+    else           { $('#fileInputCL').val(''); CoverletterPath=null; $('#clFileName').addClass('d-none').text(''); $('#clActions').addClass('d-none'); $('#uploadButtonCL').show(); }
+}
+
+$('#cvReplaceLink').click(function(e){ e.preventDefault(); $('#fileInputCV').click(); });
+$('#clReplaceLink').click(function(e){ e.preventDefault(); $('#fileInputCL').click(); });
+$('#cvRemoveLink').click(function(e){ e.preventDefault(); resetUpload('cv'); });
+$('#clRemoveLink').click(function(e){ e.preventDefault(); resetUpload('cl'); });
+
+function uploadFile(file,type,callback){
+    var ext=file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+    if(['.pdf','.doc','.docx'].indexOf(ext)===-1){ alert('Invalid file type. Only PDF, DOC, DOCX are allowed.'); callback(false); return; }
+    var fd=new FormData(); fd.append('f',file);
+    $.ajax({
+        url:'@Url.Action("UploadFile","Home")', type:'POST',
+        data:fd, processData:false, contentType:false,
+        success:function(data){
+            if(data&&data.Response==='S'){ if(type==='cv') CVPath=data.Mess; else CoverletterPath=data.Mess; callback(true); }
+            else{ alert('File upload failed: ' + (data.Mess||'Unknown error')); callback(false); }
+        },
+        error:function(_,__,err){ alert('Upload error: ' + err); callback(false); }
+    });
+}
+
+function setSubmitState(enabled){
+    var btn=$('.submit-btn');
+    if(enabled) btn.prop('disabled',false).text('Submit');
+    else        btn.prop('disabled',true).text('Uploading...');
+}
+
+function validateAndSubmit(){
+    var fields=[{id:"firstName",label:"First Name"},{id:"lastName",label:"Last Name"},{id:"gender",label:"Gender"},{id:"maritalStatus",label:"Marital Status"},{id:"email",label:"Email"},{id:"phoneNumber",label:"Phone Number"}];
+    for(var i=0;i<fields.length;i++){
+        var v=$('#'+fields[i].id).val();
+        if(!v||!v.trim()){ alert('Please fill in: ' + fields[i].label); $('#'+fields[i].id).focus(); return; }
+    }
+    if(isUploadingCV||isUploadingCL){ alert('Please wait for file upload to finish.'); return; }
+    if(!CVPath){ alert('Please upload your CV before submitting.'); return; }
+
+    var btn=$('.submit-btn');
+    btn.prop('disabled',true).html('<span class="spinner"></span>Submitting...');
+
+    fetch('@Url.Action("CareerSubmitForm","Home")',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+            FirstName:$('#firstName').val().trim(), LastName:$('#lastName').val().trim(),
+            Gender:$('#gender').val(), MaritalStatus:$('#maritalStatus').val(),
+            Email:$('#email').val().trim(), Phone:$('#phoneNumber').val().trim(),
+            CVPath:CVPath, CoverletterPath:CoverletterPath||null
+        })
+    })
+    .then(function(r){ if(!r.ok) throw new Error('Server '+r.status); return r.json(); })
+    .then(function(data){
+        if(data.success) window.location.href='@Url.Action("Career_success_msg","Home")';
+        else{ alert('Error: ' + (data.message||'Something went wrong.')); btn.prop('disabled',false).text('Submit'); }
+    })
+    .catch(function(e){ alert('Network error: ' + e.message); btn.prop('disabled',false).text('Submit'); });
+}
+    </script>
+}

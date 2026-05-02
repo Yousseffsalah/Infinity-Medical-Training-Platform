@@ -1,0 +1,395 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "التعليم";
+    ViewBag.EnglishUrl = Url.Action("Education", "Home");
+}
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Alexandria', sans-serif;
+        margin: 0;
+        padding: 0;
+        direction: rtl;
+    }
+
+    .edu-section {
+        padding: 60px 80px;
+        background: #fff;
+    }
+
+    .edu-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .edu-col-text {
+        flex: 1;
+    }
+
+    .edu-col-img {
+        flex: 1;
+    }
+
+    .section-title-bar {
+        background-color: #f1f1f1;
+        padding: 36px 80px;
+        margin: 0;
+    }
+
+        .section-title-bar h2 {
+            color: #114C8D;
+            font-weight: 300;
+            font-size: 2.2rem;
+            margin: 0;
+            text-align: right;
+        }
+
+            .section-title-bar h2 strong {
+                font-weight: 900;
+            }
+
+    .edu-page-title {
+        color: #114C8D;
+        font-weight: 900;
+        font-size: 2.8rem;
+        margin: 0 0 24px 0;
+    }
+
+    .edu-text {
+        color: #6c757d;
+        font-size: 1.15rem;
+        line-height: 2;
+        margin: 0 0 16px 0;
+        text-align: right;
+    }
+
+        .edu-text:last-child {
+            margin-bottom: 0;
+        }
+
+    .edu-list {
+        color: #6c757d;
+        font-size: 1.15rem;
+        line-height: 2;
+        padding-right: 20px;
+        padding-left: 0;
+        margin: 0;
+        text-align: right;
+    }
+
+        .edu-list li {
+            margin-bottom: 12px;
+        }
+
+        .edu-list a {
+            color: #114C8D;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .edu-list a:hover {
+                text-decoration: underline;
+            }
+
+    .edu-img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        display: block;
+    }
+
+    .edu-fullwidth-img {
+        width: 100%;
+        display: block;
+        line-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+        .edu-fullwidth-img img {
+            width: 100%;
+            display: block;
+        }
+
+    .edu-col-img-bleed {
+        flex: 1.2;
+        overflow: visible;
+        margin-left: -80px; /* RTL: margin-right→margin-left */
+        margin-right: 0;
+    }
+
+        .edu-col-img-bleed .edu-img {
+            width: 100%;
+            border-radius: 0;
+        }
+
+    /* ── ANIMATIONS ── */
+    .anim-left {
+        opacity: 0;
+        transform: translateX(50px); /* RTL: -50→+50 */
+        transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .anim-right {
+        opacity: 0;
+        transform: translateX(-60px); /* RTL: +60→-60 */
+        transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .anim-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity .7s ease, transform .7s ease;
+    }
+
+        .anim-left.visible,
+        .anim-right.visible,
+        .anim-up.visible {
+            opacity: 1;
+            transform: translate(0,0);
+        }
+
+    .anim-list-item {
+        opacity: 0;
+        transform: translateX(30px); /* RTL: -30→+30 */
+        transition: opacity .5s ease, transform .5s ease;
+    }
+
+        .anim-list-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    @@keyframes floatImg {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    .edu-col-img-bleed.visible .edu-img {
+        animation: floatImg 4s ease-in-out infinite;
+    }
+
+    .custom-btn {
+        display: inline-block;
+        background-color: #114C8D;
+        color: #fff;
+        padding: 13px 40px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 30px;
+        border: 2px solid #114C8D;
+        text-decoration: none;
+        transition: background-color .3s, color .3s;
+    }
+
+        .custom-btn:hover {
+            background-color: #fff;
+            color: #114C8D;
+        }
+
+    @@media (max-width:900px) {
+        .edu-section {
+            padding: 40px 20px;
+        }
+
+        .section-title-bar {
+            padding: 28px 20px;
+        }
+
+            .section-title-bar h2 {
+                font-size: 1.6rem;
+            }
+
+        .edu-row {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .edu-col-text, .edu-col-img, .edu-col-img-bleed {
+            width: 100%;
+            flex: unset;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+            .edu-col-img-bleed .edu-img {
+                border-radius: 14px;
+            }
+
+        .edu-page-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<section class="edu-section" style="padding-top:20px;">
+    <div class="edu-row">
+        <div class="edu-col-text anim-right">
+            <!-- RTL: text comes from right -->
+            <h2 class="edu-page-title">التعليم</h2>
+            <p class="edu-text">
+                يركّز فريقنا الطبي على الابتكار. نقدّم اعتماد CME من هيئات اعتماد متعددة
+                (DOH وDHA ووزارة الصحة الإماراتية وSCFHS عبر نظام ممارس/مستمر وCPD UK وRCP UK).
+                نحدّد الاحتياجات غير الملبّاة لعملائنا ونعمل على تلبيتها.
+            </p>
+            <p class="edu-text">
+                نتعاون مع أبرز الناشرين والكتّاب على مستوى العالم لتقديم محتوى طبي فريد وعالي القيمة.
+                نوفّر محتوىً موجَّهاً نحو الجودة يُضيف قيمة حقيقية ويدعم عملاءنا في أنشطتهم المهنية اليومية.
+            </p>
+            <p class="edu-text">
+                علاوةً على ذلك، نقدّم نظام إدارة تعلّم (LMS) متكاملاً — منصة تعليمية أساسية للتعليم والتعلّم
+                الحديث. من خلال منصتنا، يستطيع المختصون في الرعاية الصحية الوصول إلى وحدات معتمدة،
+                وتتبّع تقدّمهم، وتطوير مهاراتهم بكفاءة وفاعلية.
+            </p>
+        </div>
+        <div class="edu-col-img anim-left">
+            <!-- RTL: img comes from left -->
+            <img src="~/Content/images/ar/التعليم المستمر/shutterstock_2479511759 1 (1).png"
+                 class="edu-img" alt="خريجون يحملون شهاداتهم" />
+        </div>
+    </div>
+</section>
+
+<div class="edu-fullwidth-img">
+    <img src="~/Content/images/ar/التعليم المستمر/infinity in insight AR 1.png" alt="إنفينيتي في نظرة" />
+</div>
+
+<div class="section-title-bar">
+    <h2>ما هي <strong>منصةإنفينيتي ؟</strong>؟</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+        <div class="edu-col-img anim-right">
+            <img src="~/Content/images/ar/التعليم المستمر/shutterstock_793972774 1 (1).png"
+                 class="edu-img" alt="قبعة التخرج والكرة الأرضية" />
+        </div>
+        <div class="edu-col-text anim-left">
+            <p class="edu-text">
+                Infinity LMS منصة إلكترونية شاملة تدعم التعلّم والتعليم عن بُعد والتعليم المستمر
+                من خلال مجموعة واسعة من الميزات الأساسية.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="section-title-bar">
+    <h2>ما الذي تقدمه <strong>منصة إنفينيتي</strong>؟</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+        <div class="edu-col-text anim-right">
+            <p class="edu-text">
+                تقدم منصة إنفينيتي دورات تدريبية معتمدة لمتخصصي الرعاية الصحية، مصدّقة من هيئات اعتماد معترف بها، وتشمل الأطباء والممرضين وفرق الطوارئ والمسعفين، والصيادلة، وطلاب الطب، وذلك في مختلف التخصصات الطبية.
+            </p>
+        </div>
+        <div class="edu-col-img anim-left">
+            <img src="~/Content/images/ar/التعليم المستمر/shutterstock_2496052711 1 (1).png"
+                 class="edu-img" alt="طبيب يستخدم الحاسوب المحمول" />
+        </div>
+    </div>
+</section>
+
+<div class="section-title-bar">
+    <h2>ما الذي يميّز <strong>منصةإنفينيتي</strong>؟</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+        <div class="edu-col-img anim-right">
+            <img src="~/Content/images/ar/التعليم المستمر/shutterstock_2212556149 1 (1).png"
+                 class="edu-img" alt="العمل الجماعي" />
+        </div>
+        <div class="edu-col-text anim-left">
+            <p class="edu-text">تتميّز منصةإنفينيتي بما يلي:</p>
+            <ul class="edu-list">
+                <li class="anim-list-item">تعلّم مركزي ومحدَّث: يصل جميع المستخدمين إلى نفس المحتوى الحالي.</li>
+                <li class="anim-list-item">تتبّع سهل: رصد تقدّم المتعلمين في الوقت الفعلي.</li>
+                <li class="anim-list-item">دعم الوسائط المتعددة: رفع مقاطع الفيديو والعروض والملفات التفاعلية SCORM.</li>
+                <li class="anim-list-item">محتوى تفاعلي: يُعزّز الاستيعاب والمشاركة.</li>
+                <li class="anim-list-item">تحديثات فورية: تعديل المواد أو إضافة محتوى جديد في أي وقت.</li>
+                <li class="anim-list-item">توزيع بسيط: مشاركة الدورات عبر البريد الإلكتروني بنقرة واحدة.</li>
+                <li class="anim-list-item">فعّال من حيث التكلفة: أكثر اقتصاداً من أساليب التدريب التقليدية.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="section-title-bar">
+    <h2>كيف تصل إلى <strong>Infinity LMS</strong>؟</h2>
+</div>
+
+<section class="edu-section" style="overflow:hidden;">
+    <div class="edu-row">
+        <div class="edu-col-text">
+            <ul class="edu-list">
+                <li class="anim-list-item">
+                    يرجى زيارة
+                    <a href="http://www.infinity-edu.org" target="_blank" rel="noopener noreferrer">موقعنا الإلكتروني</a>
+                </li>
+                <li class="anim-list-item">
+                    تسجيل الدخول أو إنشاء حساب: سجّل دخولك إن كان لديك حساب،
+                    أو أنشئ حساباً جديداً إن كنت تستخدم المنصة لأول مرة.
+                </li>
+                <li class="anim-list-item">
+                    استكشاف المنصة: بعد تسجيل الدخول، تصفّح الدورات التدريبية المتاحة.
+                    استخدم رمز الاسترداد (إن توفّر): إن كان لديك رمز استرداد، استخدمه للوصول إلى دوراتك المُشتراة.
+                </li>
+                <li class="anim-list-item">
+                    شراء دورة (إن لم يكن لديك رمز): يمكنك شراء الدورات مباشرةً عبر المنصة،
+                    أو التواصل مع فريق المبيعات للحصول على رمز جديد.
+                </li>
+            </ul>
+        </div>
+        <div class="edu-col-img-bleed anim-left">
+            <img src="~/Content/images/ar/التعليم المستمر/4911322 1 (1).png"
+                 class="edu-img" alt="اجتماع عبر الإنترنت" />
+        </div>
+    </div>
+</section>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>(function () {
+    var simpleEls = document.querySelectorAll('.anim-left, .anim-right, .anim-up');
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+    }, { threshold: 0.15 });
+    simpleEls.forEach(function (el) { observer.observe(el); });
+
+    var listGroups = document.querySelectorAll('ul');
+    listGroups.forEach(function (ul) {
+        var items = ul.querySelectorAll('.anim-list-item');
+        var listObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    items.forEach(function (item, i) {
+                        setTimeout(function () { item.classList.add('visible'); }, i * 120);
+                    });
+                    listObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        listObserver.observe(ul);
+    });
+})();</script>
+}

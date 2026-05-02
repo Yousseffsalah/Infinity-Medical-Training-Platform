@@ -1,0 +1,134 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+    ViewData["Title"] = "Journal Subscriptions";
+    ViewBag.ArabicUrl = Url.Action("JournalSubscriptionsAr", "Home");
+}
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; background: #fff; overflow-x: hidden; }
+
+.page-title {
+    color: #175BA7; font-size: 3rem; font-weight: 900;
+    margin-bottom: 40px; text-align: left; padding-left: 100px; margin-left: 40px;
+    opacity: 0; transform: translateX(-50px);
+    animation: slideFromLeft 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
+}
+.page-title::after {
+    content:''; display:block; width:0; height:4px;
+    background:linear-gradient(90deg,#175BA7,#C8D952,transparent);
+    border-radius:2px; margin-top:10px;
+    animation:lineGrow 0.9s cubic-bezier(0.16,1,0.3,1) 0.75s forwards;
+}
+.buttons-container{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin:40px auto;max-width:800px;}
+.course-button{color:#175BA7;border:none;border-radius:50px;padding:15px 30px;font-size:1.1rem;font-weight:600;font-family:'Montserrat',sans-serif;text-align:center;text-decoration:none;display:flex;justify-content:center;align-items:center;height:70px;line-height:1.3;margin-bottom:15px;flex-direction:column;position:relative;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(28px);transition:background-color .3s,color .3s,transform .35s cubic-bezier(0.2,0.9,0.4,1.1),box-shadow .3s;}
+.course-button::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.28);transform:translateX(-110%) skewX(-18deg);transition:transform .5s ease;}
+.course-button:hover::before{transform:translateX(110%) skewX(-18deg);}
+.course-button:hover{background-color:#175BA7;color:#C8D952;transform:translateY(-5px) scale(1.03);box-shadow:0 14px 32px rgba(23,91,167,.22);}
+.course-button.visible{animation:btnReveal .65s cubic-bezier(0.16,1,0.3,1) forwards;}
+.course-button:nth-child(1).visible{animation-delay:.05s;} .course-button:nth-child(2).visible{animation-delay:.15s;}
+.course-button:nth-child(3).visible{animation-delay:.25s;} .course-button:nth-child(4).visible{animation-delay:.35s;}
+.course-yellow-1{background-color:#E9F0AA;} .course-yellow-2{background-color:#DCE875;}
+.course-yellow-3{background-color:#C8D952;} .course-yellow-4{background-color:#B1C732;}
+.light-line{font-weight:300;font-size:.9rem;margin-top:3px;}
+.single-line-text{font-weight:700;line-height:normal;} .two-lines-text{font-weight:700;text-align:center;}
+.shift-left{transform:translateX(-150px);} .shift-right{transform:translateX(150px);}
+.shift-left.visible,.shift-right.visible{animation:btnReveal .65s cubic-bezier(0.16,1,0.3,1) forwards;}
+
+.what-is-wrapper-full{width:100vw;position:relative;left:50%;margin-left:-50vw;background-color:#EDEDED;padding:40px 80px;box-sizing:border-box;text-align:left;}
+.delivery-title-align{margin-left:40px;}
+.what-is-content{max-width:800px;margin-left:40px;color:#175BA7;}
+.what-highlight{font-size:2.5rem;font-weight:700;margin:0;line-height:1.2;color:#175BA7;opacity:0;transform:translateX(-35px);}
+.what-highlight.visible{animation:slideFromLeft .75s cubic-bezier(0.16,1,0.3,1) .05s forwards;}
+
+.medical-writing-text-only{max-width:700px;margin:20px 40px 40px 40px;color:#6c757d;font-size:1.2rem;line-height:1.9;text-align:left;padding-left:60px;position:relative;padding-top:65px;}
+.medical-writing-text-only h4{color:#175BA7;font-weight:700;display:inline;}
+.medical-writing-text-only ul{padding-left:24px;margin:0;list-style:disc;}
+
+.medical-course-image-standalone{position:absolute;top:0;right:-950px;width:780px;height:auto;margin-top:85px;border-radius:15px;opacity:0;transform:scale(.94) translateY(20px);transition:transform .3s ease,box-shadow .3s ease;}
+.medical-course-image-standalone.visible{animation:imgReveal .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;}
+.medical-course-image-standalone:hover{transform:scale(1.03) translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.15);}
+
+.anim-fade{opacity:0;transform:translateY(20px);}
+.anim-fade.visible{animation:slideUp .7s cubic-bezier(0.16,1,0.3,1) forwards;}
+.anim-item{opacity:0;transform:translateX(-35px);border-left:3px solid transparent;padding-left:14px;transition:border-color .4s ease .25s;}
+.anim-item.visible{animation:slideFromLeft .65s cubic-bezier(0.16,1,0.3,1) forwards;border-left-color:#C8D952;}
+.anim-item:nth-child(1).visible{animation-delay:.05s;} .anim-item:nth-child(2).visible{animation-delay:.15s;}
+
+@@keyframes slideFromLeft{to{opacity:1;transform:translateX(0);}}
+@@keyframes slideUp{to{opacity:1;transform:translateY(0);}}
+@@keyframes btnReveal{to{opacity:1;transform:translateY(0) translateX(0);}}
+@@keyframes imgReveal{to{opacity:1;transform:scale(1) translateY(0);}}
+@@keyframes lineGrow{to{width:200px;}}
+
+@@media(max-width:1200px){.medical-course-image-standalone{position:static;width:100%;margin:20px 0 0 0;display:block;right:auto;}.medical-writing-text-only{padding-left:20px;margin-right:20px;max-width:100%;}}
+@@media(max-width:900px){.shift-left,.shift-right{transform:none;}.buttons-container{grid-template-columns:1fr;max-width:100%;padding:0 20px;}}
+@@media(max-width:768px){.page-title{font-size:2.2rem;padding-left:20px;margin-left:0;text-align:center;}.what-is-wrapper-full{width:100%;position:static;margin-left:0;padding:20px 15px;}.what-is-content{max-width:100%;margin-left:0;}.delivery-title-align{margin-left:0;}.what-highlight{font-size:1.8rem;}.medical-writing-text-only{margin:20px 15px;padding-left:15px;padding-top:20px;font-size:1rem;}}
+@@media(max-width:480px){.page-title{font-size:1.5rem;padding-left:14px;}.what-highlight{font-size:1.3rem;}.medical-writing-text-only{font-size:.88rem;}}
+</style>
+
+<h1 class="page-title">Medical Courses Services</h1>
+
+<div class="buttons-container">
+    <a href="@Url.Action("MedicalCourse","Home")" class="course-button course-yellow-1 shift-left">
+        <span class="single-line-text">Medical Course Delivery</span>
+    </a>
+    <a href="@Url.Action("MedicalContent","Home")" class="course-button course-yellow-2">
+        <span class="two-lines-text">Medical Content</span>
+        <span class="light-line">Conceptualization & Adaptation</span>
+    </a>
+    <a href="@Url.Action("MedicalWriting","Home")" class="course-button course-yellow-3">
+        <span class="two-lines-text">Medical Writing</span>
+        <span class="light-line">& Translation Services</span>
+    </a>
+    <a href="@Url.Action("JournalSubscriptions","Home")" class="course-button course-yellow-4 shift-right">
+        <span class="two-lines-text">Journal Subscriptions</span>
+        <span class="light-line">& Medical Journals Publishing</span>
+    </a>
+</div>
+
+<div class="what-is-wrapper-full">
+    <div class="what-is-content delivery-title-align">
+        <h2 class="what-highlight">Journal Subscriptions & Medical Journals Publishing</h2>
+    </div>
+</div>
+
+<div class="medical-writing-text-only">
+    <p class="anim-fade">
+        At Infinityedu, we provide specialized services in journal subscriptions and medical journal
+        publishing to support the healthcare and scientific community.
+    </p>
+    <br />
+    <h4 class="anim-fade">We offer:</h4>
+    <br />
+    <div class="anim-item">
+        <ul><li><h4>Access to Leading Medical Journals:</h4></li></ul>
+        Providing individual and institutional subscriptions to a wide range of reputable medical and
+        scientific journals, helping professionals stay updated with the latest research and developments.
+    </div>
+    <br />
+    <div class="anim-item">
+        <ul><li><h4>Medical Journal Publishing Services:</h4></li></ul>
+        Managing the full publishing process — from content development, peer review coordination,
+        editing, and design to final production and distribution. We ensure that all publications meet
+        the highest scientific, ethical, and editorial standards.
+    </div>
+    <br />
+    <img src="~/Content/images/en/Medical Courses Services/Journal Subscriptions/7981a7ad97 1.png"
+         alt="Medical Courses Image" class="medical-course-image-standalone" />
+</div>
+
+@Html.Partial("footer")
+
+@section scripts {
+    <script>
+        (function () {
+            var els = document.querySelectorAll('.what-highlight,.anim-fade,.anim-item,.medical-course-image-standalone,.course-button');
+            if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+            els.forEach(function (e) { io.observe(e); });
+        })();
+    </script>
+}

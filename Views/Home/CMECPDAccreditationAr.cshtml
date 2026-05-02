@@ -1,0 +1,116 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "اعتماد CME / CPD";
+    ViewBag.EnglishUrl = Url.Action("CMECPDAccreditation", "Home");
+}
+
+<link rel="stylesheet" href="~/Content/css/CMECPDAccreditationAr.css" />
+
+<h1 class="page-title">
+    اعتماد CME / CPD
+</h1>
+
+<div class="buttons-container">
+    <a href="@Url.Action("CMECPDAccreditationAr", "Home")" class="course-button course-yellow-1">
+        <span class="single-line-text">
+            دائرة الصحة – أبوظبي
+            (DOH) الفئة الأولى / الثانية
+        </span>
+    </a>
+
+    <a href="@Url.Action("DubaiHealthAuthorityAr", "Home")" class="course-button course-yellow-2">
+        <span class="two-lines-text">
+            هيئة الصحة دبي
+            (DHA)
+        </span>
+    </a>
+
+    <a href="@Url.Action("MinistryofhealthuaeAr", "Home")" class="course-button course-yellow-3">
+        <span class="two-lines-text">
+            وزارة الصحة
+            الإماراتية (MOH)
+        </span>
+    </a>
+
+    <a href="@Url.Action("scfhsAr", "Home")" class="course-button course-yellow-4">
+        <span class="two-lines-text">SCFHS</span>
+        <span class="light-line">
+            (الهيئة السعودية للتخصصات الصحية)
+        </span>
+    </a>
+
+    <a href="@Url.Action("cpdukAr", "Home")" class="course-button course-yellow-5">
+        <span class="two-lines-text">CPD UK</span>
+    </a>
+
+    <a href="@Url.Action("RoyalcollegeAr", "Home")" class="course-button course-yellow-6">
+        <span class="two-lines-text">
+            الكلية الملكية للأطباء
+        </span>
+    </a>
+</div>
+
+<div class="what-is-wrapper-full">
+    <div class="what-is-content delivery-title-align">
+        <h2 class="what-highlight anim-title">
+            دائرة الصحة – أبوظبي
+            (DOH) الفئة الأولى / الثانية
+        </h2>
+    </div>
+</div>
+
+<div class="medical-writing-text-only">
+
+    <p class="anim-fade">
+        في سياق دائرة الصحة – أبوظبي (DoH)، تشير "الفئة الأولى" و"الفئة الثانية" إلى تصنيفات أنشطة التعليم
+        الطبي المستمر (CME) التي يجب على المختصين في الرعاية الصحية إتمامها سنوياً للحفاظ على تراخيصهم المهنية.
+    </p>
+
+    <br />
+
+    <div class="anim-item">
+        <ul><li><h4>الفئة الأولى (CAT I):</h4></li></ul>
+        أنشطة تعليمية معتمدة ومنظّمة، كالمؤتمرات وورش العمل والندوات المباشرة والدورات الإلكترونية المعتمدة.
+        تنظّمها مؤسسات معتمدة بهدف تحديث المعرفة الطبية.
+    </div>
+
+    <br />
+
+    <div class="anim-item">
+        <ul><li><h4>الفئة الثانية (CAT II):</h4></li></ul>
+        أنشطة تعلّم ذاتي، كقراءة المجلات الطبية وحضور ورش العمل غير المعتمدة ومناقشة الحالات مع الزملاء
+        أو إعداد الأبحاث. لا يتم اعتمادها رسميًا لكنها معترف بها للنمو المهني.
+    </div>
+
+    <br />
+
+    <img src="~/Content/images/ar/اعتمادات التعليم الطبي المستمر/دائرة الصحة فى أبوظبي/19-01-2023 1 (1).png"
+         alt="صورة اعتماد CME CPD"
+         class="medical-course-image-standalone anim-img" />
+</div>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>
+        (function () {
+            var els = document.querySelectorAll('.anim-title, .anim-fade, .anim-item, .anim-img, .course-button');
+
+            if (!('IntersectionObserver' in window)) {
+                els.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+            els.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+}

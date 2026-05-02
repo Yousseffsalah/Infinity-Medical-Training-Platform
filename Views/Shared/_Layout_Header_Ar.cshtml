@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - إنفينيتي للتدريب الطبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="~/css/footer.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/css/site.css" asp-append-version="true" />
+    <link rel="icon" type="image/png" href="@(Url.Content("~/infinity-logo.png"))" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Alexandria', sans-serif !important;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main { flex: 1; }
+
+        .site-header {
+            width: 100%;
+            background-image: url('@Url.Content("~/Content/images/en/about us/115352-OP0NX5-462-02 2 (3).png")');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: top center;
+            padding: 40px 100px 220px 100px;
+            position: relative;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo img {
+            height: 95px;
+            display: block;
+            transition: opacity 0.2s;
+        }
+
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-desktop a {
+            color: white !important;
+            text-decoration: none !important;
+            font-size: 17px;
+            font-weight: 300;
+            font-family: 'Alexandria', sans-serif;
+            position: relative;
+            padding-bottom: 4px;
+            white-space: nowrap;
+            transition: opacity 0.2s;
+        }
+
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;         
+            width: 0;
+            height: 1px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        .nav-desktop a:hover::after { width: 100%; }
+
+        .nav-desktop .btn-profile {
+            border: 1px solid white;
+            padding: 6px 18px;
+            border-radius: 4px;
+            transition: background 0.25s !important;
+        }
+
+        .nav-desktop .btn-profile::after { display: none; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 3000;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: transform 0.35s cubic-bezier(.77,0,.175,1), opacity 0.25s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(2px);
+        }
+        .drawer-overlay.is-open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;           
+            width: 290px;
+            height: 100vh;
+            z-index: 1999;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);   
+            transition: transform 0.42s cubic-bezier(.77,0,.175,1);
+            overflow-y: auto;
+            background: transparent;
+        }
+
+        .mobile-drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-top {
+            padding: 28px 28px 20px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+        }
+
+        .drawer-top img {
+            height: 52px;
+        }
+
+        .mobile-drawer a.drawer-link {
+            color: rgba(255,255,255,0.9) !important;
+            text-decoration: none !important;
+            font-size: 17px;
+            font-weight: 300;
+            font-family: 'Alexandria', sans-serif;
+            padding: 15px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .mobile-drawer a.drawer-link i {
+            width: 18px;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        .drawer-cta {
+            margin: 20px 28px;
+        }
+
+        .drawer-cta a {
+            display: block;
+            text-align: center;
+            background: white;
+            color: #005AA9 !important;
+            text-decoration: none !important;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .drawer-lang-wrap {
+            margin-top: auto;
+            padding: 20px 28px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .drawer-lang-wrap a {
+            color: rgba(255,255,255,0.65) !important;
+            text-decoration: none !important;
+            font-size: 16px;
+            font-family: 'Alexandria', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        @@media (max-width: 1100px) {
+            .site-header { padding: 35px 60px 180px 60px; }
+            .nav-desktop { gap: 22px; }
+            .nav-desktop a { font-size: 15px; }
+        }
+
+        @@media (max-width: 900px) {
+            .site-header { padding: 28px 36px 140px 36px; }
+            .nav-desktop { display: none; }
+            .hamburger { display: flex; }
+            .header-logo img { height: 75px; }
+        }
+
+        @@media (max-width: 600px) {
+            .site-header { padding: 20px 20px 110px 20px; }
+            .header-logo img { height: 62px; }
+            .mobile-drawer { width: 100%; }
+        }
+
+        @@media (max-width: 380px) {
+            .site-header { padding: 16px 16px 90px 16px; }
+            .header-logo img { height: 50px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <div class="site-header">
+        <div class="header-inner">
+
+            <a href="@Url.Action("HomeAr", "Home")" class="header-logo">
+                <img src="~/Content/images/ar/من نحن/Infinity Edu Logo Work-05 2.png" style="margin-right:60px;" alt="الشعار">
+            </a>
+
+            <nav class="nav-desktop">
+                <a href="@Url.Action("HomeAr",          "Home")">الرئيسية</a>
+                <a href="@Url.Action("AboutAr",         "Home")">من نحن</a>
+                <a href="@Url.Action("ServicesAr",      "Home")">خدماتنا</a>
+                <a href="@Url.Action("EducationAr",     "Home")">التعليم</a>
+                <a href="@Url.Action("ContactAr",       "Home")">اتصل بنا</a>
+                <a href="@Url.Action("CareersAr",       "Home")">الوظائف</a>
+                <a href="@Url.Action("CompanyProfileAr","Home")" class="btn-profile">بروفايل الشركة</a>
+                <a href="@ViewBag.EnglishUrl">English</a>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="فتح القائمة">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+
+        <div class="drawer-top">
+            <img src="~/Content/images/en/about us/Infinity Edu Logo Work-05 1 (1).png" alt="الشعار">
+        </div>
+        <a href="@Url.Action("HomeAr",      "Home")" class="drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="@Url.Action("AboutAr",     "Home")" class="drawer-link"><i class="fas fa-info-circle"></i> من نحن</a>
+        <a href="@Url.Action("ServicesAr",  "Home")" class="drawer-link"><i class="fas fa-stethoscope"></i> خدماتنا</a>
+        <a href="@Url.Action("EducationAr", "Home")" class="drawer-link"><i class="fas fa-graduation-cap"></i> التعليم</a>
+        <a href="@Url.Action("ContactAr",   "Home")" class="drawer-link"><i class="fas fa-envelope"></i> اتصل بنا</a>
+        <a href="@Url.Action("CareersAr",   "Home")" class="drawer-link"><i class="fas fa-briefcase"></i> الوظائف</a>
+
+        <div class="drawer-cta">
+            <a href="@Url.Action("CompanyProfileAr", "Home")">بروفايل الشركة</a>
+        </div>
+
+        <div class="drawer-lang-wrap">
+            <a href="@ViewBag.EnglishUrl"><i class="fas fa-globe"></i> English</a>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    @Html.Partial("~/Views/Home/footerAr.cshtml")
+    @RenderSection("scripts", required: false)
+
+    <script>(function () {
+            var btn     = document.getElementById('hamburgerBtn');
+            var drawer  = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+
+            function open() {
+                btn.classList.add('is-open');
+                drawer.classList.add('is-open');
+                overlay.classList.add('is-open');
+                drawer.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                btn.setAttribute('aria-label', 'إغلاق القائمة');
+            }
+
+            function close() {
+                btn.classList.remove('is-open');
+                drawer.classList.remove('is-open');
+                overlay.classList.remove('is-open');
+                drawer.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                btn.setAttribute('aria-label', 'فتح القائمة');
+            }
+
+            btn.addEventListener('click', function () {
+                drawer.classList.contains('is-open') ? close() : open();
+            });
+
+            overlay.addEventListener('click', close);
+
+            drawer.querySelectorAll('a').forEach(function (l) {
+                l.addEventListener('click', close);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') close();
+            });
+        })();</script>
+
+</body>
+</html>

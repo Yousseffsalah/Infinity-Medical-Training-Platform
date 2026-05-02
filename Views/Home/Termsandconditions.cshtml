@@ -1,0 +1,322 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+    ViewData["Title"] = "Terms and Conditions";
+    ViewBag.ArabicUrl = Url.Action("TermsandconditionsAr", "Home");
+}
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow-x: hidden;
+    }
+
+    .legal-page-title {
+        color: #005AA9;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        padding: 40px 40px 0 165px;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateY(-30px) scale(0.97);
+        animation: entranceTitle .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+    }
+
+        .legal-page-title::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #005AA9, #C8D952, transparent);
+            border-radius: 2px;
+            margin-top: 10px;
+            animation: lineGrow 1s cubic-bezier(0.16,1,0.3,1) .85s forwards;
+        }
+
+    .legalcontainer {
+        max-width: 100%;
+        margin-left: 115px;
+        margin-right: 40px;
+        padding: 20px 40px;
+        box-sizing: border-box;
+        text-align: left;
+        direction: ltr;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+        .legalcontainer h3, .legalcontainer h4, .legalcontainer h5 {
+            color: #005AA9;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .legalcontainer h4 {
+            color: #6c757d;
+        }
+
+            .legalcontainer h3.visible, .legalcontainer h4.visible, .legalcontainer h5.visible {
+                animation: slideFromLeft .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.75;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(18px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+            .legalcontainer p.visible {
+                animation: fadeUp .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer ul {
+            padding-left: 40px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .legalcontainer li {
+            margin-bottom: 10px;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+            .legalcontainer li.visible {
+                animation: slideFromLeft .45s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer a {
+            color: #005AA9;
+            text-decoration: underline;
+        }
+
+    .btn-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        width: 220px;
+        margin-top: 40px;
+        margin-left: 50px;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .btn-wrapper.visible {
+            animation: fadeUp .6s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+        }
+
+        .btn-wrapper:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 30px rgba(0,90,169,.25);
+        }
+
+        .btn-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    .btn-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        pointer-events: none;
+    }
+
+    @@keyframes entranceTitle {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.97);
+        }
+
+        60% {
+            opacity: 1;
+            transform: translateY(4px) scale(1.005);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes slideFromLeft {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes lineGrow {
+        to {
+            width: 200px;
+        }
+    }
+
+    @@media (max-width: 1024px) {
+        .legalcontainer {
+            margin-left: 40px;
+            margin-right: 20px;
+        }
+
+        .legal-page-title {
+            padding-left: 60px;
+            padding-right: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .legalcontainer {
+            margin-left: 0;
+            margin-right: 0;
+            padding: 16px 20px;
+        }
+
+        .legal-page-title {
+            padding: 30px 20px 0 20px;
+            font-size: 1.4rem;
+        }
+
+        .legalcontainer ul {
+            padding-left: 24px;
+        }
+
+        .btn-wrapper {
+            margin-left: 20px;
+            width: 180px;
+        }
+    }
+</style>
+
+<h1 class="legal-page-title">Terms and Conditions</h1>
+
+<div class="legalcontainer">
+    <h3>1. AGREEMENT TO TERMS</h3>
+    <p>These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and Limitless Medical Training Center ("Company", "we", "us", or "our"), concerning your access to and use of the <a href="https://www.infinity-edu.org/" target="_blank">infinityedu</a> website. We are registered in the United Arab Emirates and have our registered office at ADNIC Tower, 12th Floor, Khalifa Street, Abu Dhabi 45526. You agree that by accessing the Site, you have read, understood, and agreed to be bound by all of these Terms of Use.</p>
+    <p>We reserve the right, in our sole discretion, to make changes or modifications to these Terms of Use at any time and for any reason. The Site is intended for users who are at least 18 years old.</p>
+    <h3>2. INTELLECTUAL PROPERTY RIGHTS</h3>
+    <p>Unless otherwise indicated, the Site is our proprietary property and all source code, databases, functionality, software, website designs, audio, video, text, photographs, and graphics on the Site (collectively, the "Content") are owned or controlled by us and are protected by copyright and trademark laws. Provided that you are eligible to use the Site, you are granted a limited license to access and use the Site solely for your personal, non-commercial use.</p>
+    <h3>3. USER REPRESENTATIONS</h3>
+    <p>By using the Site, you represent and warrant that all registration information you submit will be true, accurate, current, and complete; you have the legal capacity to comply with these Terms of Use; you are not a minor; and your use of the Site will not violate any applicable law or regulation.</p>
+    <h3>4. USER REGISTRATION</h3>
+    <p>You may be required to register with the Site. You agree to keep your password confidential and will be responsible for all use of your account and password.</p>
+    <h3>5. PRODUCTS</h3>
+    <p>All products are subject to availability. We reserve the right to discontinue any products at any time for any reason. Prices for all products are subject to change.</p>
+    <h3>6. PAYMENTS AND REFUNDS POLICY</h3>
+    <p>Please review our Payments and Refunds Policy posted on the Site prior to making any purchases.</p>
+    <h3>7. PROHIBITED ACTIVITIES</h3>
+    <p>You may not access or use the Site for any purpose other than that for which we make the Site available. As a user of the Site, you agree not to:</p>
+    <ul>
+        <li>Systematically retrieve data or other content from the Site to create or compile a collection, compilation, database, or directory without written permission from us.</li>
+        <li>Trick, defraud, or mislead us and other users, especially in any attempt to learn sensitive account information such as user passwords.</li>
+        <li>Circumvent, disable, or otherwise interfere with security-related features of the Site.</li>
+        <li>Disparage, tarnish, or otherwise harm, in our opinion, us and/or the Site.</li>
+        <li>Use any information obtained from the Site in order to harass, abuse, or harm another person.</li>
+        <li>Make improper use of our support services or submit false reports of abuse or misconduct.</li>
+        <li>Use the Site in a manner inconsistent with any applicable laws or regulations.</li>
+        <li>Upload or transmit viruses, Trojan horses, or other material that interferes with any party's uninterrupted use of the Site.</li>
+        <li>Delete the copyright or other proprietary rights notice from any Content.</li>
+        <li>Attempt to impersonate another user or person or use the username of another user.</li>
+        <li>Sell or otherwise transfer your profile.</li>
+    </ul>
+    <h3>8. USER GENERATED CONTRIBUTIONS</h3>
+    <p>The Site may provide you with the opportunity to create, submit, post, display, transmit, or publish content and materials. When you create or make available any Contributions, you represent and warrant that you are the creator and owner, or have the necessary licenses, rights, consents, and permissions to use them.</p>
+    <h3>9. CONTRIBUTION LICENSE</h3>
+    <p>By submitting suggestions or other feedback regarding the Site, you agree that we can use and share such feedback for any purpose without compensation to you. We do not assert any ownership over your Contributions.</p>
+    <h3>10. MOBILE APPLICATION LICENSE</h3>
+    <p>If you access the Marketplace Offerings via a mobile application, then we grant you a revocable, non-exclusive, non-transferable, limited right to install and use the mobile application on wireless electronic devices owned or controlled by you.</p>
+    <h4>Apple and Android Devices</h4>
+    <p>The following terms apply when you use a mobile application obtained from either the Apple Store or Google Play to access the Marketplace Offerings.</p>
+    <h3>11. SUBMISSIONS</h3>
+    <p>You acknowledge and agree that any questions, comments, suggestions, ideas, feedback, or other information regarding the Site provided by you to us are non-confidential and shall become our sole property.</p>
+    <h3>12. SITE MANAGEMENT</h3>
+    <p>We reserve the right, but not the obligation, to monitor the Site for violations of these Terms of Use and to take appropriate legal action against anyone who violates the law or these Terms of Use.</p>
+    <h3>13. PRIVACY POLICY</h3>
+    <p>We care about data privacy and security. By using the Site, you agree to be bound by our Privacy Policy posted on the Site. The Site is hosted in the United Arab Emirates.</p>
+    <h3>14. TERM AND TERMINATION</h3>
+    <p>These Terms of Use shall remain in full force and effect while you use the Site. WE RESERVE THE RIGHT TO, IN OUR SOLE DISCRETION AND WITHOUT NOTICE OR LIABILITY, DENY ACCESS TO AND USE OF THE SITE TO ANY PERSON FOR ANY REASON.</p>
+    <h3>15. MODIFICATIONS AND INTERRUPTIONS</h3>
+    <p>We reserve the right to change, modify, or remove the contents of the Site at any time or for any reason at our sole discretion without notice. We cannot guarantee the Site will be available at all times.</p>
+    <h3>16. GOVERNING LAW</h3>
+    <p>These terms shall be governed by and defined following the laws of the United Arab Emirates. Infinity Medical Training - L.L.C and yourself irrevocably consent that the courts of the United Arab Emirates shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these terms.</p>
+    <h3>17. DISPUTE RESOLUTION</h3>
+    <p>You agree to irrevocably submit all disputes related to Terms or the relationship established by this Agreement to the jurisdiction of the United Arab Emirates courts.</p>
+    <h3>18. CORRECTIONS</h3>
+    <p>There may be information on the Site that contains typographical errors, inaccuracies, or omissions. We reserve the right to correct any errors and to change or update the information on the Site at any time, without prior notice.</p>
+    <h3>19. DISCLAIMER</h3>
+    <p>THE SITE IS PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SITE SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED.</p>
+    <h3>20. LIMITATIONS OF LIABILITY</h3>
+    <p>IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE SITE.</p>
+    <h3>21. INDEMNIFICATION</h3>
+    <p>You agree to defend, indemnify, and hold us harmless, including our subsidiaries, affiliates, and all of our respective officers, agents, partners, and employees, from and against any loss, damage, liability, claim, or demand made by any third party due to or arising out of your use of the Site.</p>
+    <h3>22. USER DATA</h3>
+    <p>We will maintain certain data that you transmit to the Site for the purpose of managing the performance of the Site. Although we perform regular routine backups of data, you are solely responsible for all data that you transmit.</p>
+    <h3>23. ELECTRONIC COMMUNICATIONS, TRANSACTIONS, AND SIGNATURES</h3>
+    <p>Visiting the Site, sending us emails, and completing online forms constitute electronic communications. You consent to receive electronic communications, and you agree that all agreements, notices, disclosures, and other communications we provide to you electronically satisfy any legal requirement that such communication be in writing.</p>
+    <h3>24. CALIFORNIA USERS AND RESIDENTS</h3>
+    <p>If any complaint with us is not satisfactorily resolved, you can contact the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs in writing at 1625 North Market Blvd., Suite N 112, Sacramento, California 95834 or by telephone at (800) 952-5210 or (916) 445-1254.</p>
+    <h3>25. MISCELLANEOUS</h3>
+    <p>These Terms of Use and any policies or operating rules posted by us on the Site constitute the entire agreement and understanding between you and us.</p>
+    <h3>26. Intellectual Property Ownership</h3>
+    <p>The Subscriber acknowledges that all right, title and interest in and to the Subscribed Products remain with Infinity Medical Training - L.L.C and its suppliers, except as expressly set forth in this Agreement.</p>
+    <h3>27. Quality of Service</h3>
+    <p>Infinity Medical Training - L.L.C will use reasonable efforts to provide the Subscribed Products with a quality of service consistent with industry standards, specifically, to provide continuous service with an average of 98% up-time per month.</p>
+    <h3>28. Withdrawal of Content</h3>
+    <p>Infinity Medical Training - L.L.C reserves the right to withdraw from the Subscribed Products content that it no longer retains the right to provide or that it has reasonable grounds to believe is unlawful, harmful, false or infringing.</p>
+    <h3>29. CONTACT US</h3>
+    <p>In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at:</p>
+</div>
+
+<div class="btn-wrapper" onclick="window.location.href='@Url.Action("Contact","Home")'">
+    <img src="~/Content/images/en/Privacy Policy/53672666065 1.png" alt="Contact Us Button">
+    <div class="btn-text">CONTACT US</div>
+</div>
+
+@Html.Partial("footer")
+
+@section scripts {
+    <script>
+        (function () {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+            document.querySelectorAll(
+                '.legalcontainer h3,.legalcontainer h4,.legalcontainer h5,' +
+                '.legalcontainer p,.legalcontainer li,.btn-wrapper'
+            ).forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+}

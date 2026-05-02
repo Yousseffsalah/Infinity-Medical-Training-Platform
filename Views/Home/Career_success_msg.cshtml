@@ -1,0 +1,109 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+    ViewBag.Title = "Success";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Received</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Alexandria', sans-serif;
+            background: white;
+        }
+
+        .success-container {
+            width: 100%;
+            position: relative;
+        }
+
+        .handshake-image {
+            width: 100%;
+            display: block;
+        }
+
+        .overlay-content {
+            position: absolute;
+            top: 12%;
+            left: 10%;
+            text-align: left;
+        }
+
+        .success-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #175BA7;
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            font-size: 1.3rem;
+            color: #333333;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        @@media (max-width: 1200px) {
+            .success-title {
+                font-size: 1.6rem;
+            }
+            .success-message {
+                font-size: 0.9rem;
+                white-space: normal;
+                max-width: 400px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .overlay-content {
+                top: 10%;
+                left: 6%;
+            }
+            .success-title {
+                font-size: 1.4rem;
+            }
+            .success-message {
+                font-size: 1rem;
+                white-space: normal;
+                max-width: 280px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .overlay-content {
+                top: 8%;
+                left: 5%;
+            }
+            .success-title {
+                font-size: 1rem;
+            }
+            .success-message {
+                font-size: 0.89rem;
+                white-space: normal;
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <img src="~/Content/images/en/careers/business-partners-handshake-global-corporate-with-technology-concept 1.png" alt="Handshake" class="handshake-image" />
+        <div class="overlay-content">
+            <h1 class="success-title">Your CV has been successfully uploaded.</h1>
+            <p class="success-message">We will get in touch with you at the earliest opportunity if suitable positions become available.</p>
+        </div>
+    </div>
+    @Html.Partial("footer")
+
+</body>
+</html>

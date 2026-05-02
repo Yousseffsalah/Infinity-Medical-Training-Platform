@@ -1,0 +1,161 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<head>
+    <link href="~/Content/css/Home.css" rel="stylesheet" />
+</head>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <video autoplay muted loop playsinline>
+        <source src="~/Content/videos/en/Home/6550419-uhd_3840_2160_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-text">
+        <h1>infinity <strong>Medical Training</strong></h1>
+        <p>Elevating Medical Education &amp; Certification</p>
+    </div>
+    <a href="@Url.Action("About","Home")" class="learn-more-btn">Learn More</a>
+</section>
+
+<!-- Disclaimer -->
+<div class="disclaimer-section fade-in">
+    <div class="container">
+        <small>
+            <strong>Disclaimer:</strong> The website refers to trademarks above that may be owned by others. The use of such trademarks herein is not an assertion of ownership of such trademarks by Infinity Medical Training - LLC - OPC and is not intended to represent or imply the existence of an association between Infinity Medical Training - LLC - OPC and the lawful owners of such trademark.
+        </small>
+    </div>
+</div>
+
+<!-- About Section -->
+<section id="aboutSection" class="container-fluid my-5 py-5" style="background-color: #f8f9fa;">
+    <div class="row align-items-center justify-content-center mx-0" style="max-width: 4500px; margin: auto;">
+        <div class="col-md-3 text-start">
+            <div>
+                <h5 style="color: #005AA9; font-weight: 300; margin-bottom: 10px; font-size: 2.5rem;">About</h5>
+                <h3 style="color: #005AA9; font-weight: 400; margin-bottom: 5px; font-size: 2.5rem;">Infinity</h3>
+                <h2 style="color: #175BA7; font-weight: 700; font-size: 2rem;">Medical Training</h2>
+            </div>
+        </div>
+
+
+        <div class="rotating-images">
+            <img src="~/Content/images/en/home/Nerd 1.png" alt="Image 1" class="rotating-img active" />
+            <img src="~/Content/images/en/home/3230318.png" alt="Image 2" class="rotating-img" />
+            <img src="~/Content/images/en/home/6029676.png" alt="Image 3" class="rotating-img" />
+        </div>
+
+        <div class="col-md-5 d-flex justify-content-end" style="padding-left: 0;">
+            <p class="about-description" style="font-size: 1.5rem; color: #175BA7; font-weight: 200; max-width: 550px; margin: 0;">
+                Infinity Medical Training is an institute empowering healthcare professionals with accredited training, career pathways, and advanced digital learning across the UAE and beyond.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services-section">
+    <div class="row g-0">
+        <div class="col-md-6">
+            <div class="service-card">
+                <img src="~/Content/images/en/home/steptodown.com625709 1.jpg" alt="Medical Courses">
+                <div class="service-overlay">
+                    <h3>Medical Courses<br><strong>Services</strong></h3>
+                    <a href="@Url.Action("MedicalCourse", "Home")" class="btn-custom-white">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="service-card service-card-right">
+                <img src="~/Content/images/en/home/817c4b9a67 1.jpg" alt="CME / CPD">
+                <div class="service-overlay">
+                    <h3>CME / CPD<br><strong>Accreditation</strong></h3>
+                    <a href="@Url.Action("CMECPDAccreditation", "Home")" class="btn-custom-white">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section">
+    <div class="container-fluid px-0">
+        <div class="row g-0 align-items-center px-4">
+            <div class="col-md-6 story-text-col">
+                <h3 class="story-title fade-in">Our Story:</h3>
+                <p class="story-text fade-in">
+                    Our journey began in the UAE, and we've since expanded our presence to other GCC countries such as KSA and Qatar. We deliver smart, high-value solutions across the Middle East and Africa. Our expert team ensures that every project is executed with precision, delivered on time and within budget.We put your organization first—understanding your needs and providing solutions that drive real results.
+                </p>
+            </div>
+            <div class="col-md-6 story-image-col">
+                <img src="~/Content/images/en/home/dea19c4222 1.png" class="story-image zoom-in" alt="Our Story">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section-full">
+    <div class="map-container-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3631.286511075806!2d54.3863830850047!3d24.47552778423696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDI4JzMxLjkiTiA1NMKwMjMnMDMuMSJF!5e0!3m2!1sar!2sae!4v1775130299643!5m2!1sar!2sae"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-button-center">
+        <a href="https://www.google.com/maps?q=24.4755278,54.3841944" target="_blank" class="btn-visit-maps">
+            Visit us on Google Maps
+        </a>
+    </div>
+</section>
+
+<button class="scroll-to-top" id="scrollToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+@Html.Partial("footer")
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            var images = $('.rotating-img');
+            var current = 0;
+            setInterval(function () {
+                images.removeClass('active');
+                current = (current + 1) % images.length;
+                images.eq(current).addClass('active');
+            }, 1500);
+
+            function checkScroll() {
+                $('.fade-in, .slide-left, .slide-right, .zoom-in').each(function () {
+                    var top = $(this).offset().top;
+                    var bottom = top + $(this).outerHeight();
+                    var vTop = $(window).scrollTop();
+                    var vBottom = vTop + $(window).height();
+                    if (bottom > vTop && top < vBottom) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+            $(window).on('scroll', checkScroll);
+            checkScroll();
+
+            $('a[href^="#"]').on('click', function (e) {
+                e.preventDefault();
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    $('html, body').stop().animate({ scrollTop: target.offset().top - 80 }, 900);
+                }
+            });
+
+            var scrollBtn = $('#scrollToTop');
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 300) scrollBtn.addClass('show');
+                else scrollBtn.removeClass('show');
+            });
+            scrollBtn.on('click', function () {
+                $('html, body').animate({ scrollTop: 0 }, 700);
+            });
+
+        });
+    </script>
+}

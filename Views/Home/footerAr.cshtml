@@ -1,0 +1,63 @@
+﻿<link rel="stylesheet" href="~/Content/css/footerAr.css" />
+
+<footer class="footer">
+    <div class="footer-bg-image">
+        <img src="~/Content/images/ar/الرئيسية/115352-OP0NX5-462-02 2 (1).png" alt="خلفية الفوتر" />
+    </div>
+
+    <div class="footer-content">
+
+        <div class="logo-section footer-anim" style="--d:0s">
+            <div class="logo">
+                <img src="~/Content/images/en/about us/Infinity Edu Logo Work-05 2.png" alt="الشعار" />
+            </div>
+        </div>
+
+        <div class="home-button-section footer-anim" style="--d:0.1s">
+            <a href="@Url.Action("HomeAr", "Home")" class="home-btn">الرئيسية</a>
+        </div>
+
+        <div class="follow-label footer-anim" style="--d:0.2s">تابعنا</div>
+
+        <div class="social-icons-row footer-anim" style="--d:0.3s">
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+
+        <div class="footer-links footer-anim" style="--d:0.4s">
+            <div class="links-row">
+                <a href="@Url.Action("AboutAr",             "Home")" class="footer-link">من نحن</a>
+                <a href="@Url.Action("ServicesAr",          "Home")" class="footer-link">خدماتنا</a>
+                <a href="@Url.Action("CareersAr",           "Home")" class="footer-link">الوظائف</a>
+                <a href="@Url.Action("PrivacyPolicyAr",     "Home")" class="footer-link">سياسة الخصوصية</a>
+                <a href="@Url.Action("TermsandconditionsAr","Home")" class="footer-link">الشروط والأحكام</a>
+                <a href="@Url.Action("CookiespolicyAr",     "Home")" class="footer-link">سياسة ملفات الارتباط</a>
+            </div>
+        </div>
+
+        <div class="copyright footer-anim" style="--d:0.5s">
+            <p>إنفينيتي للتدريب الطبي ذ.م.م ش.ش.و ©</p>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    (function () {
+        var footer = document.querySelector('.footer');
+        if (!footer) return;
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    footer.classList.add('footer-visible');
+                    observer.disconnect(); // animate once only
+                }
+            });
+        }, { threshold: 0.15 });
+
+        observer.observe(footer);
+    })();
+</script>

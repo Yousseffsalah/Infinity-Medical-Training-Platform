@@ -1,0 +1,418 @@
+﻿
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+/* ── PAGE TITLE ── */
+.page-title {
+    color: #175BA7;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-align: left;
+    padding-left: 100px;
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideFromLeft 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
+}
+
+    .page-title::after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #175BA7, #7ECEF4, transparent);
+        border-radius: 2px;
+        margin-top: 10px;
+        animation: lineGrow 0.9s cubic-bezier(0.16,1,0.3,1) 0.75s forwards;
+    }
+
+/* ── BUTTONS — 3 col ── */
+.buttons-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 40px;
+}
+
+.course-button {
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: background-color .3s, color .3s, border .3s, transform .35s cubic-bezier(0.2,0.9,0.4,1.1), box-shadow .3s;
+}
+
+    /* shimmer */
+    .course-button::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,.2);
+        transform: translateX(-110%) skewX(-18deg);
+        transition: transform .5s ease;
+    }
+
+    .course-button:hover::before {
+        transform: translateX(110%) skewX(-18deg);
+    }
+
+    .course-button:hover {
+        background-color: #fff;
+        color: #7ECEF4;
+        border: 1px solid #7ECEF4;
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 14px 32px rgba(0,0,0,.12);
+    }
+
+    .course-button.visible {
+        animation: btnReveal .65s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    .course-button:nth-child(1).visible {
+        animation-delay: .05s;
+    }
+
+    .course-button:nth-child(2).visible {
+        animation-delay: .12s;
+    }
+
+    .course-button:nth-child(3).visible {
+        animation-delay: .19s;
+    }
+
+    .course-button:nth-child(4).visible {
+        animation-delay: .26s;
+    }
+
+    .course-button:nth-child(5).visible {
+        animation-delay: .33s;
+    }
+
+    .course-button:nth-child(6).visible {
+        animation-delay: .40s;
+    }
+
+.course-yellow-1 {
+    background-color: #7ECEF4;
+}
+
+.course-yellow-2 {
+    background-color: #1AABDD;
+}
+
+.course-yellow-3 {
+    background-color: #2889C3;
+}
+
+.course-yellow-4 {
+    background-color: #1D75B3;
+}
+
+.course-yellow-5 {
+    background-color: #285B86;
+}
+
+.course-yellow-6 {
+    background-color: #00335E;
+}
+
+.light-line {
+    font-weight: 300;
+    font-size: .9rem;
+    margin-top: 3px;
+}
+
+.single-line-text {
+    font-weight: 700;
+    line-height: normal;
+}
+
+.two-lines-text {
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ── WHAT-IS BAND ── */
+.what-is-wrapper-full {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    background-color: #EDEDED;
+    padding: 40px 80px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.delivery-title-align {
+    margin-left: 40px;
+}
+
+.what-is-content {
+    max-width: 800px;
+    margin-left: 40px;
+    color: #175BA7;
+}
+
+.what-highlight {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+    color: #175BA7;
+}
+
+    .what-highlight.anim-title {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+        .what-highlight.anim-title.visible {
+            animation: slideFromLeft .75s cubic-bezier(0.16,1,0.3,1) .05s forwards;
+        }
+
+/* ── TEXT CONTENT ── */
+.medical-writing-text-only {
+    max-width: 700px;
+    margin: 20px 40px 40px 40px;
+    color: #6c757d;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    text-align: left;
+    padding-left: 60px;
+    position: relative;
+    margin-top: 100px;
+}
+
+    .medical-writing-text-only h4 {
+        color: #175BA7;
+        font-weight: 700;
+        display: inline;
+    }
+
+    .medical-writing-text-only ul {
+        padding-left: 24px;
+        padding-right: 0;
+        margin: 0;
+        list-style: disc;
+    }
+
+/* scroll animations */
+.anim-fade {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+    .anim-fade.visible {
+        animation: slideUp .7s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+.anim-item {
+    opacity: 0;
+    transform: translateX(-35px);
+    border-left: 3px solid transparent;
+    padding-left: 14px;
+    transition: border-color .4s ease .25s;
+}
+
+    .anim-item.visible {
+        animation: slideFromLeft .65s cubic-bezier(0.16,1,0.3,1) forwards;
+        border-left-color: #7ECEF4;
+    }
+
+    .anim-item:nth-child(1).visible {
+        animation-delay: .05s;
+    }
+
+    .anim-item:nth-child(2).visible {
+        animation-delay: .15s;
+    }
+
+    .anim-item:nth-child(3).visible {
+        animation-delay: .25s;
+    }
+
+    .anim-item:nth-child(4).visible {
+        animation-delay: .35s;
+    }
+
+    .anim-item:nth-child(5).visible {
+        animation-delay: .45s;
+    }
+
+/* ── IMAGE ── */
+.medical-course-image-standalone {
+    position: absolute;
+    top: 0;
+    right: -950px;
+    width: 780px;
+    height: auto;
+    border-radius: 15px;
+    opacity: 0;
+    transform: scale(.94) translateY(20px);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+    .medical-course-image-standalone.visible {
+        animation: imgReveal .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+    }
+
+    .medical-course-image-standalone:hover {
+        transform: scale(1.03) translateY(-4px);
+        box-shadow: 0 20px 50px rgba(0,0,0,.15);
+    }
+
+/* ── KEYFRAMES ── */
+@keyframes slideFromLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes btnReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+}
+
+@keyframes imgReveal {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes lineGrow {
+    to {
+        width: 200px;
+    }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:1200px) {
+    .medical-course-image-standalone {
+        position: static;
+        width: 100%;
+        margin: 20px 0 0 0;
+        display: block;
+        padding-top: 0;
+        right: auto;
+    }
+
+    .medical-writing-text-only {
+        padding-left: 20px;
+        margin-right: 20px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width:768px) {
+    .buttons-container {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+        padding-left: 20px;
+        text-align: center;
+    }
+
+    .what-is-wrapper-full {
+        width: 100%;
+        position: static;
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .what-is-content {
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .delivery-title-align {
+        margin-left: 0;
+    }
+
+    .what-highlight {
+        font-size: 1.8rem;
+    }
+
+    .medical-writing-text-only {
+        margin: 20px 15px;
+        padding-left: 15px;
+        margin-top: 20px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width:600px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .what-highlight {
+        font-size: 1.5rem;
+    }
+
+    .course-button {
+        font-size: .95rem;
+        height: auto;
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width:480px) {
+    .page-title {
+        font-size: 1.5rem;
+        padding-left: 14px;
+    }
+
+    .what-highlight {
+        font-size: 1.3rem;
+    }
+
+    .medical-writing-text-only {
+        font-size: .88rem;
+        padding-left: 10px;
+    }
+
+    .anim-item {
+        padding-left: 8px;
+    }
+}

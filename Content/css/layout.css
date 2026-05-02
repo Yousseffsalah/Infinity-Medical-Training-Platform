@@ -1,0 +1,1217 @@
+﻿html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+
+.navbar-nav .nav-link {
+    font-size: 22px;
+    font-weight: 300;
+    color: white !important;
+}
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+}
+
+    .hero-section video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.hero-text {
+    position: absolute;
+    top: 60%;
+    left: 12%;
+    transform: translateY(-50%);
+    color: white;
+    text-align: left;
+    z-index: 10;
+    font-family: 'Montserrat', sans-serif;
+}
+
+    .hero-text h1 {
+        font-size: 48px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+        .hero-text h1 span:last-child {
+            font-weight: 700;
+        }
+
+    .hero-text p {
+        font-size: 22px;
+        margin-top: 10px;
+    }
+
+.learn-more-btn {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    padding: 12px 30px;
+    border: 1px solid white;
+    border-radius: 70px;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-family: 'Montserrat', sans-serif;
+    transition: 0.3s ease;
+}
+
+    .learn-more-btn:hover {
+        background-color: white;
+        color: #1D75B3;
+    }
+
+.btn-custom-blue {
+    background-color: #005AA9;
+    color: white;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 60px;
+    border: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    .btn-custom-blue:hover {
+        background-color: #C8D952;
+        color: #005AA9;
+    }
+
+.btn-custom-white {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 60px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    .btn-custom-white:hover {
+        background-color: #005AA9;
+        color: white;
+    }
+
+.rotating-images {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+}
+
+.rotating-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+    .rotating-img.active {
+        opacity: 1;
+        z-index: 10;
+    }
+
+.contact-box {
+    position: absolute;
+    top: 18%;
+    right: 15%;
+    background-color: #10568F;
+    color: white;
+    padding: 45px 55px;
+    border-radius: 50px;
+    max-width: 650px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 90%;
+}
+
+    .contact-box h4 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+.visit-btn {
+    background-color: white;
+    color: #005AA9;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 2px solid #005AA9;
+    box-shadow: 0 2px 6px rgba(0, 90, 169, 0.3);
+}
+
+    .visit-btn:hover {
+        background-color: #B1C732;
+        color: white;
+        border-color: #B1C732;
+    }
+
+/* About Section */
+.about-section {
+    background: #f8f9fa;
+    padding: 80px 30px;
+}
+
+.about-title h5 {
+    color: #005AA9;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.about-title h3 {
+    color: #005AA9;
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.about-title h2 {
+    color: #175BA7;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.about-description {
+    font-size: 1.3rem;
+    color: #175BA7;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Services Section */
+.services-section {
+    padding: 0;
+}
+
+.service-card {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+    .service-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.service-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 90, 169, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.service-card-right .service-overlay {
+    background: rgba(79, 195, 247, 0.7);
+}
+
+.service-overlay h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Story Section */
+.story-section {
+    padding: 80px 30px;
+}
+
+.story-title {
+    color: #005AA9;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.story-text {
+    font-size: 1.2rem;
+    color: #6c757d;
+    line-height: 1.8;
+}
+
+.story-image {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+/* Map Section */
+.map-section {
+    position: relative;
+    padding: 0;
+    margin-top: 80px;
+}
+
+    .map-section img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+/* Disclaimer */
+.disclaimer-section {
+    background: white;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+    .disclaimer-section small {
+        color: #666;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+/* Footer */
+.footer {
+    background: #003C64;
+    color: white;
+    padding: 50px 30px 25px;
+}
+
+.footer-logo {
+    height: 70px;
+    margin-bottom: 20px;
+}
+
+.footer h5 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .footer-links a:hover {
+            color: #4FC3F7;
+        }
+
+.social-icons a {
+    color: white;
+    font-size: 1.6rem;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+    .social-icons a:hover {
+        color: #4FC3F7;
+        transform: translateY(-3px);
+    }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+           RESPONSIVE STYLES - COMPLETE
+           ============================================ */
+
+/* Large Tablets & Small Desktops (1200px and below) */
+@media (max-width: 1200px) {
+    .container-fluid {
+        padding-left: 100px !important;
+        padding-right: 60px !important;
+    }
+
+    .hero-text h1 {
+        font-size: 44px;
+    }
+
+    .hero-text p {
+        font-size: 20px;
+    }
+
+    .rotating-images {
+        width: 350px;
+        height: 350px;
+    }
+
+    .contact-box {
+        max-width: 550px;
+        padding: 40px 45px;
+        right: 8%;
+    }
+}
+
+/* Tablets (991px and below) */
+@media (max-width: 991px) {
+    /* Navbar */
+    nav[style*="padding: 40px 5%"] {
+        padding: 30px 3% !important;
+    }
+
+    nav img[style*="height: 100px"] {
+        height: 75px !important;
+    }
+
+    .container-fluid {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+
+    .navbar-toggler {
+        border: 2px solid white;
+        padding: 10px;
+    }
+
+    .navbar-collapse {
+        background: rgba(0, 40, 70, 0.98);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .navbar-nav {
+        gap: 0 !important;
+    }
+
+        .navbar-nav .nav-link {
+            font-size: 18px !important;
+            margin: 0 !important;
+            padding: 14px 20px !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+            .navbar-nav .nav-link:last-child {
+                border-bottom: none;
+            }
+
+        .navbar-nav .nav-item .nav-link[style*="border"] {
+            border: 1px solid white !important;
+            margin: 10px 0 !important;
+            text-align: center;
+            display: block;
+            border-radius: 5px;
+        }
+
+    /* Hero Section */
+    .hero-section {
+        height: 100vh;
+        min-height: 650px;
+    }
+
+    .hero-text {
+        left: 6%;
+        right: 6%;
+        top: 55%;
+    }
+
+        .hero-text h1 {
+            font-size: 38px;
+        }
+
+        .hero-text p {
+            font-size: 19px;
+        }
+
+    .learn-more-btn {
+        top: 70%;
+        font-size: 17px;
+        padding: 12px 32px;
+    }
+
+    /* About Section */
+    .about-section {
+        padding: 65px 25px;
+    }
+
+    .about-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .about-title h5 {
+            font-size: 1.8rem;
+        }
+
+        .about-title h3 {
+            font-size: 2.3rem;
+        }
+
+        .about-title h2 {
+            font-size: 1.8rem;
+        }
+
+    .rotating-images {
+        width: 320px;
+        height: 320px;
+        margin: 35px auto;
+    }
+
+    .about-description {
+        font-size: 1.2rem;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    /* Services Section */
+    .service-card {
+        height: 480px;
+    }
+
+    .service-overlay {
+        padding: 30px 25px;
+    }
+
+        .service-overlay h3 {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+        }
+
+    .btn-custom-white,
+    .btn-custom-blue {
+        font-size: 15px;
+        padding: 11px 28px;
+    }
+
+    /* Story Section */
+    .story-section {
+        padding: 65px 25px;
+    }
+
+    .story-title {
+        font-size: 2.3rem;
+        text-align: center;
+    }
+
+    .story-text {
+        font-size: 1.15rem;
+        text-align: center;
+        padding: 0 15px;
+    }
+
+    .story-image {
+        margin-top: 35px;
+    }
+
+    /* Contact Box */
+    .contact-box {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 35px auto;
+        max-width: 85%;
+        padding: 38px 42px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 45px 25px 22px;
+    }
+
+    .footer-logo {
+        height: 65px;
+    }
+
+    .social-icons a {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablets Portrait & Mobile Landscape (768px and below) */
+@media (max-width: 768px) {
+    /* Navbar */
+    nav[style*="padding: 40px 5%"] {
+        padding: 20px 3% !important;
+    }
+
+    nav img[style*="height: 100px"] {
+        height: 60px !important;
+    }
+
+    .container-fluid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .navbar-collapse {
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 17px !important;
+        padding: 12px 18px !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        height: 100vh;
+        min-height: 100vh;
+    }
+
+    .hero-text {
+        left: 5%;
+        right: 5%;
+        top: 50%;
+        max-width: 90%;
+    }
+
+        .hero-text h1 {
+            font-size: 32px;
+            line-height: 1.25;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            margin-top: 12px;
+        }
+
+    .learn-more-btn {
+        top: 68%;
+        font-size: 16px;
+        padding: 11px 28px;
+    }
+
+    /* Disclaimer */
+    .disclaimer-section {
+        padding: 22px 18px;
+    }
+
+        .disclaimer-section small {
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+    /* About Section */
+    .about-section {
+        padding: 55px 18px;
+    }
+
+    .about-title {
+        margin-bottom: 30px;
+    }
+
+        .about-title h5 {
+            font-size: 1.5rem;
+        }
+
+        .about-title h3 {
+            font-size: 2rem;
+        }
+
+        .about-title h2 {
+            font-size: 1.5rem;
+        }
+
+    .rotating-images {
+        width: 280px;
+        height: 280px;
+        margin: 30px auto;
+    }
+
+    .rotating-img {
+        width: 280px;
+        height: 280px;
+    }
+
+    .about-description {
+        font-size: 1.12rem;
+        padding: 0 15px;
+        line-height: 1.7;
+    }
+
+    /* Services Section */
+    .service-card {
+        height: 400px;
+    }
+
+    .service-overlay {
+        padding: 25px 20px;
+    }
+
+        .service-overlay h3 {
+            font-size: 1.65rem;
+            margin-bottom: 22px;
+            line-height: 1.3;
+        }
+
+    .btn-custom-white,
+    .btn-custom-blue {
+        font-size: 14px;
+        padding: 10px 25px;
+    }
+
+    /* Story Section */
+    .story-section {
+        padding: 55px 18px;
+    }
+
+    .story-title {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+
+    .story-text {
+        font-size: 1.08rem;
+        padding: 0 12px;
+        line-height: 1.7;
+    }
+
+    .story-image {
+        margin-top: 30px;
+    }
+
+    /* Map & Contact */
+    .map-section {
+        margin-top: 60px;
+    }
+
+    .contact-box {
+        position: static;
+        margin: 25px auto;
+        max-width: 92%;
+        padding: 32px 28px;
+        border-radius: 35px;
+        font-size: 0.9rem;
+    }
+
+        .contact-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 22px;
+        }
+
+        .contact-box p {
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+    .visit-btn {
+        font-size: 0.9rem;
+        padding: 10px 26px;
+        margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 40px 18px 20px;
+    }
+
+    .footer-logo {
+        height: 58px;
+    }
+
+    .footer h5 {
+        margin-top: 28px;
+        font-size: 1.15rem;
+    }
+
+    .footer-links {
+        margin-bottom: 15px;
+    }
+
+    .social-icons {
+        margin: 22px 0;
+    }
+
+        .social-icons a {
+            font-size: 1.45rem;
+            margin: 0 11px;
+        }
+
+    .footer-bottom {
+        font-size: 0.88rem;
+        margin-top: 30px;
+        padding-top: 18px;
+    }
+}
+
+/* Mobile Phones (576px and below) */
+@media (max-width: 576px) {
+    /* Navbar */
+    nav[style*="padding: 40px 5%"] {
+        padding: 15px 2% !important;
+    }
+
+    nav img[style*="height: 100px"] {
+        height: 50px !important;
+    }
+
+    .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .navbar-collapse {
+        padding: 18px;
+        margin-top: 12px;
+        border-radius: 12px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 16px !important;
+        padding: 11px 16px !important;
+    }
+
+    .navbar-nav .nav-item .nav-link[style*="border"] {
+        margin: 8px 0 !important;
+        padding: 10px 20px !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        height: 100vh;
+        min-height: 100vh;
+    }
+
+    .hero-text {
+        left: 4%;
+        right: 4%;
+        top: 47%;
+    }
+
+        .hero-text h1 {
+            font-size: 26px;
+            line-height: 1.3;
+        }
+
+            .hero-text h1 span {
+                display: inline;
+            }
+
+        .hero-text p {
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+    .learn-more-btn {
+        top: 65%;
+        font-size: 15px;
+        padding: 10px 24px;
+        border-radius: 60px;
+    }
+
+    /* Disclaimer */
+    .disclaimer-section {
+        padding: 18px 12px;
+    }
+
+        .disclaimer-section small {
+            font-size: 0.76rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+    /* About Section */
+    .about-section {
+        padding: 45px 12px;
+    }
+
+    .about-title {
+        margin-bottom: 25px;
+    }
+
+        .about-title h5 {
+            font-size: 1.3rem;
+        }
+
+        .about-title h3 {
+            font-size: 1.7rem;
+        }
+
+        .about-title h2 {
+            font-size: 1.3rem;
+        }
+
+    .rotating-images {
+        width: 240px;
+        height: 240px;
+        margin: 25px auto;
+    }
+
+    .rotating-img {
+        width: 240px;
+        height: 240px;
+    }
+
+    .about-description {
+        font-size: 1.02rem;
+        padding: 0 10px;
+        line-height: 1.65;
+    }
+
+    /* Services Section */
+    .service-card {
+        height: 360px;
+    }
+
+    .service-overlay {
+        padding: 20px 15px;
+    }
+
+        .service-overlay h3 {
+            font-size: 1.45rem;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+    .btn-custom-white,
+    .btn-custom-blue {
+        font-size: 13px;
+        padding: 9px 22px;
+        border-radius: 50px;
+    }
+
+    /* Story Section */
+    .story-section {
+        padding: 45px 12px;
+    }
+
+    .story-title {
+        font-size: 1.8rem;
+        margin-bottom: 22px;
+    }
+
+    .story-text {
+        font-size: 1rem;
+        padding: 0 8px;
+        line-height: 1.65;
+    }
+
+    .story-image {
+        margin-top: 28px;
+        border-radius: 12px;
+    }
+
+    /* Map & Contact */
+    .map-section {
+        margin-top: 50px;
+    }
+
+    .contact-box {
+        margin: 20px 10px;
+        max-width: 95%;
+        padding: 26px 22px;
+        border-radius: 28px;
+        font-size: 0.84rem;
+    }
+
+        .contact-box h4 {
+            font-size: 1.22rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+
+            .contact-box p strong {
+                display: block;
+                margin-bottom: 5px;
+                font-size: 0.9rem;
+            }
+
+    .visit-btn {
+        font-size: 0.84rem;
+        padding: 9px 22px;
+        display: block;
+        text-align: center;
+        margin-top: 12px;
+        border-radius: 50px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 35px 12px 18px;
+    }
+
+    .footer-logo {
+        height: 52px;
+        margin-bottom: 18px;
+    }
+
+    .footer h5 {
+        font-size: 1.08rem;
+        margin-top: 25px;
+        margin-bottom: 12px;
+    }
+
+    .footer-links li {
+        margin-bottom: 8px;
+    }
+
+    .footer-links a {
+        font-size: 0.92rem;
+    }
+
+    .social-icons {
+        margin: 20px 0;
+    }
+
+        .social-icons a {
+            font-size: 1.35rem;
+            margin: 0 9px;
+        }
+
+    .footer-bottom {
+        font-size: 0.82rem;
+        margin-top: 25px;
+        padding-top: 16px;
+    }
+}
+
+/* Small Mobile (400px and below) */
+@media (max-width: 400px) {
+    /* Navbar */
+    nav img[style*="height: 100px"] {
+        height: 45px !important;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 15px !important;
+        padding: 10px 14px !important;
+    }
+
+    /* Hero Section */
+    .hero-text {
+        left: 3%;
+        right: 3%;
+        top: 45%;
+    }
+
+        .hero-text h1 {
+            font-size: 22px;
+        }
+
+        .hero-text p {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+    .learn-more-btn {
+        top: 63%;
+        font-size: 14px;
+        padding: 9px 22px;
+    }
+
+    /* Disclaimer */
+    .disclaimer-section {
+        padding: 16px 10px;
+    }
+
+        .disclaimer-section small {
+            font-size: 0.72rem;
+        }
+
+    /* About Section */
+    .about-section {
+        padding: 40px 10px;
+    }
+
+    .about-title h5 {
+        font-size: 1.2rem;
+    }
+
+    .about-title h3 {
+        font-size: 1.5rem;
+    }
+
+    .about-title h2 {
+        font-size: 1.2rem;
+    }
+
+    .rotating-images {
+        width: 200px;
+        height: 200px;
+        margin: 22px auto;
+    }
+
+    .rotating-img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about-description {
+        font-size: 0.96rem;
+        padding: 0 8px;
+    }
+
+    /* Services Section */
+    .service-card {
+        height: 320px;
+    }
+
+    .service-overlay h3 {
+        font-size: 1.28rem;
+        margin-bottom: 18px;
+        padding: 0 8px;
+    }
+
+    .btn-custom-white,
+    .btn-custom-blue {
+        font-size: 12px;
+        padding: 8px 20px;
+    }
+
+    /* Story Section */
+    .story-section {
+        padding: 40px 10px;
+    }
+
+    .story-title {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .story-text {
+        font-size: 0.94rem;
+        padding: 0 6px;
+    }
+
+    /* Contact Box */
+    .contact-box {
+        margin: 18px 8px;
+        padding: 22px 18px;
+        border-radius: 24px;
+        font-size: 0.8rem;
+    }
+
+        .contact-box h4 {
+            font-size: 1.12rem;
+            margin-bottom: 18px;
+        }
+
+        .contact-box p {
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+        }
+
+            .contact-box p strong {
+                font-size: 0.84rem;
+            }
+
+    .visit-btn {
+        font-size: 0.8rem;
+        padding: 8px 20px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 30px 10px 16px;
+    }
+
+    .footer-logo {
+        height: 46px;
+    }
+
+    .footer h5 {
+        font-size: 1.02rem;
+        margin-top: 22px;
+    }
+
+    .footer-links a {
+        font-size: 0.88rem;
+    }
+
+    .social-icons a {
+        font-size: 1.25rem;
+        margin: 0 8px;
+    }
+
+    .footer-bottom {
+        font-size: 0.78rem;
+        margin-top: 22px;
+    }
+}
+
+/* Landscape Mode for Phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-section {
+        min-height: 100vh;
+        height: 100vh;
+    }
+
+    .hero-text {
+        top: 42%;
+    }
+
+        .hero-text h1 {
+            font-size: 24px;
+        }
+
+        .hero-text p {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+    .learn-more-btn {
+        top: 72%;
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+}
+
+/* Extra Wide Screens */
+@media (min-width: 1600px) {
+    .contact-box {
+        max-width: 700px;
+        right: 12%;
+    }
+}

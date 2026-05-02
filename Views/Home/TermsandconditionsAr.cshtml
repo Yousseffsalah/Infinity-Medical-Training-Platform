@@ -1,0 +1,360 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_Ar.cshtml";
+    ViewData["Title"] = "الشروط والأحكام";
+    ViewBag.EnglishUrl = Url.Action("Termsandconditions", "Home");
+}
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        overflow-x: hidden;
+    }
+
+    .legal-page-title {
+        color: #005AA9;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        padding: 40px 165px 0 40px;
+        margin-bottom: 10px;
+        text-align: right;
+        direction: rtl;
+        opacity: 0;
+        transform: translateY(-30px) scale(0.97);
+        animation: entranceTitle .9s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+    }
+
+        .legal-page-title::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(270deg, #005AA9, #C8D952, transparent);
+            border-radius: 2px;
+            margin-top: 10px;
+            margin-right: 0;
+            margin-left: auto;
+            animation: lineGrowRTL 1s cubic-bezier(0.16,1,0.3,1) .85s forwards;
+        }
+
+    .legalcontainer {
+        max-width: 100%;
+        margin-right: 115px;
+        margin-left: 40px;
+        padding: 20px 40px;
+        box-sizing: border-box;
+        text-align: right;
+        direction: rtl;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+        .legalcontainer h3, .legalcontainer h4, .legalcontainer h5 {
+            color: #005AA9;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .legalcontainer h4 {
+            color: #6c757d;
+        }
+
+            .legalcontainer h3.visible, .legalcontainer h4.visible, .legalcontainer h5.visible {
+                animation: slideFromRight .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.9;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(18px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+            .legalcontainer p.visible {
+                animation: fadeUp .55s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer ul {
+            padding-right: 40px;
+            padding-left: 0;
+            margin-top: 0;
+            margin-bottom: 8px;
+            list-style-position: inside;
+        }
+
+        .legalcontainer li {
+            margin-bottom: 10px;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            color: #6c757d;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+            .legalcontainer li.visible {
+                animation: slideFromRight .45s cubic-bezier(0.16,1,0.3,1) forwards;
+            }
+
+        .legalcontainer a {
+            color: #005AA9;
+            text-decoration: underline;
+        }
+
+    .btn-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        width: 220px;
+        margin-top: 40px;
+        margin-right: 50px;
+        margin-left: 0;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .btn-wrapper.visible {
+            animation: fadeUp .6s cubic-bezier(0.16,1,0.3,1) .1s forwards;
+        }
+
+        .btn-wrapper:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 30px rgba(0,90,169,.25);
+        }
+
+        .btn-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    .btn-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    @@keyframes entranceTitle {
+        0% {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.97);
+        }
+
+        60% {
+            opacity: 1;
+            transform: translateY(4px) scale(1.005);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes slideFromRight {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes lineGrowRTL {
+        to {
+            width: 200px;
+        }
+    }
+
+    @@media (max-width: 1024px) {
+        .legalcontainer {
+            margin-right: 40px;
+            margin-left: 20px;
+        }
+
+        .legal-page-title {
+            padding-right: 60px;
+            padding-left: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .legalcontainer {
+            margin-right: 0;
+            margin-left: 0;
+            padding: 16px 20px;
+        }
+
+        .legal-page-title {
+            padding: 30px 20px 0 20px;
+            font-size: 1.4rem;
+        }
+
+        .legalcontainer ul {
+            padding-right: 24px;
+        }
+
+        .btn-wrapper {
+            margin-right: 20px;
+            width: 180px;
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<h1 class="legal-page-title">الشروط والأحكام</h1>
+
+<div class="legalcontainer">
+    <h3>1. الموافقة على الشروط</h3>
+    <p>تُشكّل شروط الاستخدام هذه اتفاقية ملزمة قانونياً بينك، سواء بصفتك الشخصية أو نيابةً عن كيان ("أنت")، وبين مركز Limitless Medical Training ("الشركة" أو "نحن" أو "لنا")، فيما يتعلق بوصولك إلى موقع <a href="https://www.infinity-edu.org/" target="_blank">infinityedu</a> الإلكتروني واستخدامه. مُسجَّلون في الإمارات العربية المتحدة، ومقرنا المسجّل في برج أدنك، الطابق الثاني عشر، شارع خليفة، أبوظبي 45526. بوصولك إلى الموقع، فإنك تُقرّ بأنك قرأت هذه الشروط وفهمتها ووافقت على الالتزام بها.</p>
+    <p>نحتفظ بالحق، وفقاً لتقديرنا المنفرد، في إجراء تغييرات أو تعديلات على شروط الاستخدام هذه في أي وقت ولأي سبب. الموقع مخصص للمستخدمين الذين تجاوزوا 18 عاماً على الأقل.</p>
+
+    <h3>2. حقوق الملكية الفكرية</h3>
+    <p>ما لم يُشَر إلى خلاف ذلك، يُعدّ الموقع ملكاً خاصاً لنا، وجميع الأكواد المصدرية وقواعد البيانات والوظائف والبرامج وتصاميم المواقع والمحتوى الصوتي والمرئي والنصي والصور والرسومات (يُشار إليها مجتمعةً بـ"المحتوى") مملوكة لنا أو خاضعة لسيطرتنا ومحمية بموجب قوانين حقوق النشر والعلامات التجارية. إذا كنت مؤهلاً لاستخدام الموقع، فيُمنح لك ترخيص محدود للوصول إليه واستخدامه للأغراض الشخصية غير التجارية فحسب.</p>
+
+    <h3>3. إقرارات المستخدم</h3>
+    <p>باستخدامك للموقع، تُقرّ وتضمن أن جميع معلومات التسجيل التي تقدمها صحيحة ودقيقة وحديثة وكاملة، وأن لديك الأهلية القانونية للامتثال لشروط الاستخدام، وأنك لست قاصراً، وأن استخدامك للموقع لن يُخالف أي قانون أو لائحة سارية.</p>
+
+    <h3>4. تسجيل المستخدم</h3>
+    <p>قد يُطلب منك التسجيل في الموقع. أنت ملزم بالحفاظ على سرية كلمة المرور الخاصة بك، وستتحمل المسؤولية الكاملة عن جميع الاستخدامات التي تتم عبر حسابك وكلمة مرورك.</p>
+
+    <h3>5. المنتجات</h3>
+    <p>تخضع جميع المنتجات للتوفر. نحتفظ بالحق في إيقاف أي منتجات في أي وقت ولأي سبب. أسعار جميع المنتجات عرضة للتغيير.</p>
+
+    <h3>6. سياسة المدفوعات والاسترداد</h3>
+    <p>يُرجى مراجعة سياسة المدفوعات والاسترداد المنشورة على الموقع قبل إجراء أي عمليات شراء.</p>
+
+    <h3>7. الأنشطة المحظورة</h3>
+    <p>لا يجوز لك الوصول إلى الموقع أو استخدامه لأي غرض آخر غير الأغراض التي نتيحه من أجلها. بوصفك مستخدماً للموقع، توافق على عدم القيام بما يلي:</p>
+    <ul>
+        <li>استرداد البيانات أو المحتوى من الموقع بصورة منهجية لإنشاء مجموعات أو قواعد بيانات أو أدلة دون إذن كتابي منا.</li>
+        <li>خداع أو تضليل المستخدمين الآخرين، لا سيما في أي محاولة للحصول على معلومات حساسة ككلمات المرور.</li>
+        <li>تجاوز أو تعطيل أو التدخل في الميزات الأمنية للموقع.</li>
+        <li>الإساءة إلى سمعة الموقع أو الإضرار به بأي شكل من الأشكال.</li>
+        <li>استخدام أي معلومات من الموقع لمضايقة أشخاص آخرين أو إيذائهم.</li>
+        <li>إساءة استخدام خدمات الدعم أو تقديم بلاغات كاذبة.</li>
+        <li>استخدام الموقع بطريقة تتعارض مع أي قوانين أو لوائح سارية.</li>
+        <li>تحميل أو نقل الفيروسات أو أحصنة طروادة أو أي مواد تُعيق استخدام الموقع.</li>
+        <li>حذف إشعارات حقوق النشر أو غيرها من إشعارات الملكية من أي محتوى.</li>
+        <li>محاولة انتحال هوية مستخدم آخر أو شخص آخر.</li>
+        <li>بيع ملفك الشخصي أو نقله بأي شكل آخر.</li>
+    </ul>
+
+    <h3>8. المساهمات المُنشأة من قِبل المستخدمين</h3>
+    <p>قد يتيح لك الموقع إنشاء المحتوى ونشره وعرضه ونقله. عند إتاحة أي مساهمات، تُقرّ بأنك مالك هذا المحتوى أو أن لديك التراخيص والموافقات اللازمة لاستخدامه.</p>
+
+    <h3>9. ترخيص المساهمة</h3>
+    <p>بتقديمك اقتراحات أو ملاحظات بشأن الموقع، توافق على حقنا في استخدام هذه الملاحظات ومشاركتها لأي غرض دون أي تعويض لك. ولا ندّعي أي ملكية على مساهماتك.</p>
+
+    <h3>10. ترخيص تطبيق الهاتف المحمول</h3>
+    <p>إذا كنت تصل إلى عروض السوق عبر تطبيق الهاتف المحمول، فإننا نمنحك حق استخدام محدوداً وغير حصري وغير قابل للنقل لتثبيت التطبيق على أجهزتك اللاسلكية واستخدامه.</p>
+    <h4>أجهزة Apple وAndroid</h4>
+    <p>تنطبق الشروط التالية عند استخدام تطبيق محمول تم تنزيله من App Store أو Google Play للوصول إلى عروض السوق.</p>
+
+    <h3>11. التقديمات</h3>
+    <p>تُقرّ وتوافق على أن أي أسئلة أو تعليقات أو اقتراحات أو أفكار أو ملاحظات أو معلومات أخرى تقدمها بشأن الموقع تُعدّ غير سرية وستصبح ملكاً حصرياً لنا.</p>
+
+    <h3>12. إدارة الموقع</h3>
+    <p>نحتفظ بالحق، دون أن يكون ذلك التزاماً علينا، في مراقبة الموقع بحثاً عن انتهاكات شروط الاستخدام واتخاذ الإجراءات القانونية المناسبة ضد كل من يخالف القانون أو هذه الشروط.</p>
+
+    <h3>13. سياسة الخصوصية</h3>
+    <p>نولي اهتماماً بالغاً بخصوصية البيانات وأمانها. باستخدامك للموقع، توافق على الالتزام بسياسة الخصوصية المنشورة على الموقع. يُستضاف الموقع في الإمارات العربية المتحدة.</p>
+
+    <h3>14. مدة الاتفاقية وإنهاؤها</h3>
+    <p>تظل شروط الاستخدام هذه سارية المفعول طوال مدة استخدامك للموقع. نحتفظ بالحق في حرمان أي شخص من الوصول إلى الموقع واستخدامه في أي وقت ودون إشعار مسبق أو مسؤولية، وفقاً لتقديرنا المنفرد.</p>
+
+    <h3>15. التعديلات والانقطاعات</h3>
+    <p>نحتفظ بالحق في تغيير أو تعديل أو إزالة محتوى الموقع في أي وقت ولأي سبب وفقاً لتقديرنا المنفرد ودون إشعار مسبق. لا نستطيع ضمان توفر الموقع في جميع الأوقات.</p>
+
+    <h3>16. القانون الحاكم</h3>
+    <p>تخضع هذه الشروط وتُفسَّر وفقاً لقوانين الإمارات العربية المتحدة. توافق أنت وشركة Infinity Medical Training - L.L.C بصورة لا رجعة فيها على أن محاكم الإمارات العربية المتحدة تمتلك الاختصاص القضائي الحصري للفصل في أي نزاع ينشأ في ظل هذه الشروط.</p>
+
+    <h3>17. تسوية النزاعات</h3>
+    <p>توافق على إحالة جميع النزاعات المتعلقة بالشروط أو العلاقة التي تنشأ عن هذه الاتفاقية، بصورة لا رجعة فيها، إلى اختصاص محاكم الإمارات العربية المتحدة.</p>
+
+    <h3>18. التصحيحات</h3>
+    <p>قد يتضمن الموقع معلومات تحتوي على أخطاء مطبعية أو معلومات غير دقيقة أو إغفالات. نحتفظ بالحق في تصحيح أي أخطاء وتغيير المعلومات أو تحديثها في أي وقت ودون إشعار مسبق.</p>
+
+    <h3>19. إخلاء المسؤولية</h3>
+    <p>يُقدَّم الموقع "كما هو" و"بحسب توفره". توافق على أن استخدامك لخدمات الموقع يكون على مسؤوليتك الخاصة. نخلي مسؤوليتنا بالكامل من جميع الضمانات، الصريحة منها والضمنية، إلى أقصى حدٍّ يسمح به القانون.</p>
+
+    <h3>20. تحديد المسؤولية</h3>
+    <p>لن نكون نحن أو مديرونا أو موظفونا أو وكلاؤنا مسؤولين تجاهك أو تجاه أي طرف ثالث عن أي أضرار مباشرة أو غير مباشرة أو عرضية أو خاصة أو عقابية تنشأ عن استخدامك للموقع.</p>
+
+    <h3>21. التعويض</h3>
+    <p>توافق على الدفاع عنا وتعويضنا وإبراء ذمتنا، بما في ذلك شركاتنا التابعة والمنتسبة وجميع مسؤولينا وشركاؤنا وموظفونا، من أي خسارة أو ضرر أو التزام أو مطالبة تنشأ عن استخدامك للموقع.</p>
+
+    <h3>22. بيانات المستخدم</h3>
+    <p>سنحتفظ ببعض البيانات التي تنقلها إلى الموقع لأغراض إدارة أدائه. وعلى الرغم من قيامنا بعمليات نسخ احتياطي دورية، فإنك تتحمل المسؤولية الكاملة عن جميع البيانات التي تنقلها.</p>
+
+    <h3>23. الاتصالات والمعاملات والتوقيعات الإلكترونية</h3>
+    <p>تُشكّل زيارة الموقع وإرسال رسائل البريد الإلكتروني إلينا وإتمام النماذج الإلكترونية اتصالات إلكترونية. توافق على تلقي هذه الاتصالات وتُقرّ بأن جميع الاتفاقيات والإشعارات والإفصاحات التي نقدمها إليك إلكترونياً تُلبي المتطلبات القانونية للكتابة.</p>
+
+    <h3>24. مستخدمو ولاية كاليفورنيا وسكانها</h3>
+    <p>إذا لم يُحسم شكواك معنا بصورة مُرضية، يمكنك التواصل مع وحدة مساعدة الشكاوى التابعة لقسم خدمات المستهلك في وزارة شؤون المستهلك بكاليفورنيا كتابةً على العنوان: 1625 North Market Blvd., Suite N 112, Sacramento, California 95834، أو هاتفياً على الرقم (800) 952-5210 أو (916) 445-1254.</p>
+
+    <h3>25. أحكام متنوعة</h3>
+    <p>تُشكّل شروط الاستخدام هذه وأي سياسات أو قواعد تشغيل ننشرها على الموقع الاتفاقية الكاملة بينك وبيننا.</p>
+
+    <h3>26. ملكية الملكية الفكرية</h3>
+    <p>يُقرّ المشترك بأن جميع الحقوق والملكية والمصالح المتعلقة بالمنتجات المشترك بها تظل ملكاً لشركة Infinity Medical Training - L.L.C وموردّيها، إلا ما نُصّ عليه صراحةً في هذه الاتفاقية.</p>
+
+    <h3>27. جودة الخدمة</h3>
+    <p>ستبذل شركة Infinity Medical Training - L.L.C جهوداً معقولة لتقديم المنتجات المشترك بها بجودة خدمة تتوافق مع معايير الصناعة، ولا سيما توفير خدمة مستمرة بمعدل تشغيل 98% شهرياً في المتوسط.</p>
+
+    <h3>28. سحب المحتوى</h3>
+    <p>تحتفظ شركة Infinity Medical Training - L.L.C بالحق في سحب أي محتوى من المنتجات المشترك بها إذا لم تعد تمتلك حق تقديمه، أو إذا توافرت أسباب معقولة للاعتقاد بأنه غير قانوني أو ضار أو كاذب أو منتهك لحقوق الملكية الفكرية.</p>
+
+    <h3>29. تواصل معنا</h3>
+    <p>لحل أي شكوى تتعلق بالموقع أو للحصول على مزيد من المعلومات حول استخدامه، يُرجى التواصل معنا على:</p>
+</div>
+
+<div class="btn-wrapper" onclick="window.location.href='@Url.Action("Contact","Home")'">
+    <img src="~/Content/images/en/Privacy Policy/53672666065 1.png" alt="تواصل معنا">
+    <div class="btn-text">تواصل معنا</div>
+</div>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>
+        (function () {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+            document.querySelectorAll(
+                '.legalcontainer h3,.legalcontainer h4,.legalcontainer h5,' +
+                '.legalcontainer p,.legalcontainer li,.btn-wrapper'
+            ).forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+}

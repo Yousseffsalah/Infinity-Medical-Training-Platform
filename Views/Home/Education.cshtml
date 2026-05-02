@@ -1,0 +1,195 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+    ViewData["Title"] = "Education";
+}
+
+<head>
+    <link rel="stylesheet" href="~/Content/css/Education.css"/>
+</head>
+
+
+<section class="edu-section" style="padding-top: 20px;">
+    <div class="edu-row">
+
+        <div class="edu-col-text anim-left">
+            <h2 class="edu-page-title">Education</h2>
+            <p class="edu-text">
+                Our medical team focuses on innovation. We provide CME Accreditation from different accrediting bodies
+                (DOH, DHA, UAE MOH, SCFHS through Mumaris/Mustamir System, CPD UK, RCP UK).
+                We identify the unmet needs of our customers and work on satisfying them.
+            </p>
+            <p class="edu-text">
+                We work with world-leading publishers and writers to deliver unique, high-value Medical Content.
+                We provide quality-oriented and value-added content that supports our clients in their daily professional activities.
+            </p>
+            <p class="edu-text">
+                Additionally, we offer a powerful Learning Management System (LMS) — an essential educational platform
+                for modern teaching and learning. Through our LMS, we enable healthcare professionals to access accredited
+                modules, track their progress, and enhance their skills efficiently and effectively.
+            </p>
+        </div>
+
+        <div class="edu-col-img anim-right">
+            <img src="~/Content/images/en/education/shutterstock_2479511759 1.png"
+                 class="edu-img" alt="Graduates holding certificates" />
+        </div>
+
+    </div>
+</section>
+
+
+
+<div class="edu-fullwidth-img">
+    <img src="~/Content/images/en/education/infinity in insight 1.png" alt="Infinity in Insight" />
+</div>
+
+
+
+<div class="section-title-bar">
+    <h2>What is <strong>Infinity LMS</strong>?</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+
+        <div class="edu-col-img anim-left">
+            <img src="~/Content/images/en/education/shutterstock_793972774 1.png"
+                 class="edu-img" alt="Graduation hat and globe" />
+        </div>
+
+        <div class="edu-col-text anim-right">
+            <p class="edu-text">
+                Infinity LMS is a comprehensive online platform that supports learning, distance education,
+                and continuing education through a wide range of essential features.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<div class="section-title-bar">
+    <h2>What does <strong>Infinity LMS</strong> offer?</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+
+        <div class="edu-col-text anim-left">
+            <p class="edu-text">
+                Infinity LMS provides CPD-UK and UAE-accredited medical training courses for healthcare professionals,
+                including doctors, nurses, EMS staff, pharmacists, and medical students across various specialties.
+            </p>
+        </div>
+
+        <div class="edu-col-img anim-right">
+            <img src="~/Content/images/en/education/shutterstock_2496052711 1.png"
+                 class="edu-img" alt="Doctor using laptop" />
+        </div>
+
+    </div>
+</section>
+
+
+<div class="section-title-bar">
+    <h2>What makes <strong>Infinity LMS</strong> special?</h2>
+</div>
+
+<section class="edu-section">
+    <div class="edu-row">
+
+        <div class="edu-col-img anim-left">
+            <img src="~/Content/images/en/education/shutterstock_2212556149 1.png"
+                 class="edu-img" alt="Teamwork" />
+        </div>
+
+        <div class="edu-col-text anim-right">
+            <p class="edu-text">Infinity LMS stands out by offering:</p>
+            <ul class="edu-list">
+                <li class="anim-list-item">Centralized, up-to-date learning: All users access the same current content.</li>
+                <li class="anim-list-item">Easy tracking: Monitor learner progress in real time.</li>
+                <li class="anim-list-item">Multimedia support: Upload videos, PPTs, PDFs, and interactive SCORM modules.</li>
+                <li class="anim-list-item">Engaging content: Boosts knowledge retention and participation.</li>
+                <li class="anim-list-item">Instant updates: Edit or add new material anytime.</li>
+                <li class="anim-list-item">Simple distribution: Share courses via email with one click.</li>
+                <li class="anim-list-item">Cost-effective: More affordable than traditional training methods.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<div class="section-title-bar">
+    <h2>How to Access <strong>Infinity LMS</strong>?</h2>
+</div>
+
+<section class="edu-section" style="overflow: hidden;">
+    <div class="edu-row">
+
+        <div class="edu-col-text">
+            <ul class="edu-list">
+                <li class="anim-list-item">
+                    Please visit
+                    <a href="http://www.infinity-edu.org" target="_blank" rel="noopener noreferrer">Our Website</a>
+                </li>
+                <li class="anim-list-item">
+                    Log In or Create an Account: Log in if you already have an account,
+                    or create a new one if you are a first-time user.
+                </li>
+                <li class="anim-list-item">
+                    Explore the Platform: Once logged in, browse the available training courses.
+                    Use a Redemption Code (if available): If you have a redemption code,
+                    please use it to access your purchased courses.
+                </li>
+                <li class="anim-list-item">
+                    Purchase a Course (if you don't have a code): If you don't have a redemption code,
+                    you can purchase courses directly through the platform or contact the sales team to obtain a new code.
+                </li>
+            </ul>
+        </div>
+
+        <div class="edu-col-img-bleed anim-right">
+            <img src="~/Content/images/en/education/Rectangle 33 (2).png"
+                 class="edu-img" alt="Online meeting illustration" />
+        </div>
+
+    </div>
+
+</section>
+
+@Html.Partial("footer")
+
+<script>(function () {
+        var simpleEls = document.querySelectorAll('.anim-left, .anim-right, .anim-up');
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        simpleEls.forEach(function (el) { observer.observe(el); });
+
+        var listGroups = document.querySelectorAll('ul');
+        listGroups.forEach(function (ul) {
+            var items = ul.querySelectorAll('.anim-list-item');
+            var listObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        items.forEach(function (item, i) {
+                            setTimeout(function () {
+                                item.classList.add('visible');
+                            }, i * 120);
+                        });
+                        listObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            listObserver.observe(ul);
+        });
+    })();  
+</script>

@@ -1,0 +1,530 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_Header_ar.cshtml";
+    ViewData["Title"] = "خدماتنا";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Alexandria', sans-serif;
+        background: #ffffff;
+        overflow-x: hidden;
+        direction: rtl;
+    }
+
+    /* =========================================================
+       HERO TITLE
+    ========================================================= */
+    .services-section {
+        padding: 60px 80px;
+    }
+
+    .services-title {
+        color: #175BA7;
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin-bottom: 60px;
+        text-align: right;
+        padding-right: 100px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    .services-title::after {
+        content: '';
+        position: absolute;
+        bottom: -14px;
+        right: 100px;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, #C8D952, #175BA7);
+        border-radius: 2px;
+        animation: lineGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+    }
+
+    /* =========================================================
+       CARDS
+    ========================================================= */
+    .services-cards {
+        display: flex;
+        gap: 50px;
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+    }
+
+    .service-card {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .service-card.visible {
+        animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .service-card:nth-child(1).visible { animation-delay: 0.05s; }
+    .service-card:nth-child(2).visible { animation-delay: 0.2s; }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .service-button {
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.3rem;
+        border: none;
+        cursor: pointer;
+        margin-bottom: 25px;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-button::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0.15);
+        transform: translateX(-100%) skewX(-15deg);
+        transition: transform 0.5s ease;
+    }
+
+    .service-button:hover::before {
+        transform: translateX(120%) skewX(-15deg);
+    }
+
+    .service-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(23, 91, 167, 0.25);
+    }
+
+    .service-button.btn-green {
+        background-color: #C8D952;
+        color: #175BA7;
+    }
+
+    .service-button.btn-green:hover {
+        background-color: #175BA7;
+        color: #C8D952;
+    }
+
+    .service-button.btn-blue {
+        background-color: #175BA7;
+        color: white;
+    }
+
+    .service-button.btn-blue:hover {
+        background-color: white;
+        color: #175BA7;
+        border: 2px solid #175BA7;
+    }
+
+    /* =========================================================
+       IMAGES
+    ========================================================= */
+    .service-image {
+        width: 100%;
+        max-width: 550px;
+        margin-bottom: 20px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: scale(0.93);
+        transition: box-shadow 0.4s ease;
+    }
+
+    .service-image.visible {
+        animation: imgReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .service-card:nth-child(1) .service-image:nth-of-type(1).visible { animation-delay: 0.15s; }
+    .service-card:nth-child(1) .service-image:nth-of-type(2).visible { animation-delay: 0.28s; }
+    .service-card:nth-child(2) .service-image:nth-of-type(1).visible { animation-delay: 0.22s; }
+    .service-card:nth-child(2) .service-image:nth-of-type(2).visible { animation-delay: 0.35s; }
+
+    .service-image:hover {
+        box-shadow: 0 16px 40px rgba(23, 91, 167, 0.18);
+    }
+
+    /* =========================================================
+       DESCRIPTION
+    ========================================================= */
+    .service-description {
+        font-size: 1.1rem;
+        color: #4a5568;
+        line-height: 1.8;
+        text-align: center;
+        max-width: 550px;
+        margin-top: 10px;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .service-description.visible {
+        animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .service-card:nth-child(1) .service-description.visible { animation-delay: 0.3s; }
+    .service-card:nth-child(2) .service-description.visible { animation-delay: 0.45s; }
+
+    /* =========================================================
+       CME/CPD SECTION
+    ========================================================= */
+    .cme-cpd-diff-section {
+        width: 100%;
+        background-color: #EDEDED;
+        padding: 60px 20px;
+        margin: 40px 0;
+        opacity: 0;
+        transform: translateY(30px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cme-cpd-diff-section::before {
+        content: '';
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(23, 91, 167, 0.05);
+        animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    .cme-cpd-diff-section::after {
+        content: '';
+        position: absolute;
+        bottom: -60px;
+        left: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(200, 217, 82, 0.1);
+        animation: floatBlob 10s ease-in-out 2s infinite reverse;
+    }
+
+    .cme-cpd-diff-section.visible {
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .cme-cpd-diff-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .cme-cpd-diff-title {
+        color: #175BA7;
+        font-size: 2.5rem;
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    .diff-block {
+        display: block;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin: 10px 0;
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    .diff-block.visible {
+        animation: slideRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .diff-block:nth-of-type(1).visible { animation-delay: 0.1s; }
+    .diff-block:nth-of-type(2).visible { animation-delay: 0.25s; }
+
+    .diff-highlight {
+        font-weight: 900;
+        font-size: 2.8rem;
+        display: inline-block;
+        opacity: 0;
+        transform: scale(0.7);
+        color: #175BA7;
+    }
+
+    .diff-highlight.visible {
+        animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .diff-highlight:nth-of-type(1).visible { animation-delay: 0.35s; }
+    .diff-highlight:nth-of-type(2).visible { animation-delay: 0.5s; }
+
+    .diff-text {
+        font-size: 2.5rem;
+        font-weight: 500;
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    .diff-text.visible {
+        animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+    }
+
+    .diff-question {
+        font-size: 2.8rem;
+        font-weight: 800;
+        display: inline-block;
+        opacity: 0;
+        transform: scale(0.5) rotate(-20deg);
+        color: #C8D952;
+    }
+
+    .diff-question.visible {
+        animation: spinIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+    }
+
+    /* =========================================================
+       REPLACEMENT IMAGE
+    ========================================================= */
+    .replacement-image {
+        width: 100%;
+        max-width: 1400px;
+        height: auto;
+        display: block;
+        margin: 50px auto 0 auto;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+        transition: box-shadow 0.4s ease;
+    }
+
+    .replacement-image.visible {
+        animation: imgReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    .replacement-image:hover {
+        box-shadow: 0 20px 60px rgba(23, 91, 167, 0.15);
+    }
+
+    /* =========================================================
+       KEYFRAMES
+    ========================================================= */
+    @@keyframes slideUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes slideRight {
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @@keyframes cardReveal {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes imgReveal {
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @@keyframes popIn {
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @@keyframes spinIn {
+        to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @@keyframes lineGrow {
+        to { width: 220px; }
+    }
+
+    @@keyframes floatBlob {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33%       { transform: translate(20px, -20px) scale(1.05); }
+        66%       { transform: translate(-10px, 15px) scale(0.97); }
+    }
+
+
+    @@media (max-width: 1200px) {
+        .services-section { padding: 50px 60px; }
+        .services-title { font-size: 3rem; padding-right: 60px; }
+        .services-title::after { right: 60px; }
+        .service-button { font-size: 1.2rem; padding: 12px 30px; }
+        .service-description { font-size: 1rem; }
+    }
+
+    @@media (max-width: 1024px) {
+        .services-section { padding: 45px 50px; }
+        .services-title { font-size: 2.8rem; padding-right: 40px; }
+        .services-title::after { right: 40px; }
+        .service-button { font-size: 1.1rem; padding: 10px 28px; }
+        .service-description { font-size: 0.95rem; }
+    }
+
+    @@media (max-width: 900px) {
+        .services-section { padding: 40px 40px; }
+        .services-title { font-size: 2.5rem; padding-right: 20px; }
+        .services-title::after { right: 20px; }
+        .services-cards { gap: 40px; }
+    }
+
+    @@media (max-width: 768px) {
+        .services-section { padding: 35px 25px; }
+        .services-title {
+            font-size: 2rem;
+            padding-right: 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .services-title::after { right: 50%; transform: translateX(50%); }
+        .services-cards { flex-direction: column; gap: 50px; }
+        .service-card { width: 100%; }
+        .service-button { font-size: 1rem; padding: 10px 25px; }
+        .service-description { font-size: 0.9rem; }
+        .cme-cpd-diff-section { padding: 45px 15px; }
+        .cme-cpd-diff-title { font-size: 1.8rem; }
+        .diff-block { font-size: 1.8rem; margin: 8px 0; }
+        .diff-highlight { font-size: 2rem; }
+        .diff-text { font-size: 1.6rem; }
+        .diff-question { font-size: 2rem; }
+        .replacement-image { margin-top: 35px; }
+    }
+
+    @@media (max-width: 600px) {
+        .services-section { padding: 30px 18px; }
+        .services-title { font-size: 1.7rem; }
+        .service-button { font-size: 0.9rem; padding: 8px 22px; }
+        .service-description { font-size: 0.85rem; }
+        .cme-cpd-diff-section { padding: 35px 12px; }
+        .cme-cpd-diff-title { font-size: 1.4rem; }
+        .diff-block { font-size: 1.4rem; margin: 6px 0; }
+        .diff-highlight { font-size: 1.6rem; }
+        .diff-text { font-size: 1.3rem; }
+        .diff-question { font-size: 1.6rem; }
+    }
+
+    @@media (max-width: 480px) {
+        .services-section { padding: 25px 14px; }
+        .services-title { font-size: 1.5rem; }
+        .service-button { font-size: 0.85rem; padding: 8px 18px; }
+        .service-description { font-size: 0.8rem; }
+        .cme-cpd-diff-section { padding: 30px 10px; }
+        .cme-cpd-diff-title { font-size: 1.2rem; }
+        .diff-block { font-size: 1.2rem; }
+        .diff-highlight { font-size: 1.4rem; }
+        .diff-text { font-size: 1.1rem; }
+        .diff-question { font-size: 1.4rem; }
+        .replacement-image { border-radius: 16px; }
+    }
+</style>
+
+<div class="services-section">
+    <h1 class="services-title">خدماتنا</h1>
+
+    <div class="services-cards">
+
+        <!-- Card 1 -->
+        <div class="service-card">
+            <a href="@Url.Action("MedicalCourseAr", "Home")" class="service-button btn-green">
+                خدمات الدورات الطبية
+            </a>
+            <img src="~/Content/images/en/services/e8cbf33926 2.png" class="service-image" alt="الدورات الطبية" />
+            <img src="~/Content/images/en/services/Rectangle 37.jpg" class="service-image" alt="صورة إضافية" />
+            <p class="service-description">
+                نقدم مجموعة واسعة من الدورات الطبية المصممة خصيصًا للطلاب والمهنيين الصحيين، مع التركيز على المهارات العملية، والمعرفة السريرية، والتحضير للامتحانات. تشمل خدماتنا تدريبات عملية، وورش عمل، وبرامج تعليمية مصممة لتعزيز النمو الوظيفي والجاهزية للممارسة الطبية في العالم الحقيقي.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card">
+            <a href="@Url.Action("CMECPDAccreditationAr", "Home")" class="service-button btn-blue">
+                اعتماد CME / CPD
+            </a>
+            <img src="~/Content/images/en/services/817c4b9a67 2.png" class="service-image" alt="الاعتماد" />
+            <img src="~/Content/images/en/services/Rectangle 19.jpg" class="service-image" alt="صورة إضافية" />
+            <p class="service-description">
+                جميع برامجنا معتمدة من قبل هيئات صحية رائدة وهيئات دولية مثل وزارة الصحة، دائرة الصحة، هيئة الصحة بدبي ، منظمة التطوير المهني المستمر المملكة المتحدة ، الكلية الملكية للأطباء بالمملكة المتحدة ، والهيئة السعودية للتخصصات الصحية. يحصل المشاركون على ساعات معتمدة من التعليم الطبي المستمر/التطوير المهني المستمر وشهادات معترف بها، مما يضمن أن تعلمهم ليس ذا قيمة فحسب، بل معترف به رسميًا لأغراض الترخيص والتطوير المهني.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- CME/CPD Difference Section -->
+    <div class="cme-cpd-diff-section">
+        <div class="cme-cpd-diff-container">
+            <h2 class="cme-cpd-diff-title">
+                ما 
+                <span class="diff-block">الفرق بين</span>
+                <span class="diff-highlight">CME</span>
+                <span class="diff-text">و</span>
+                <span class="diff-highlight">CPD</span>
+            </h2>
+        </div>
+    </div>
+
+    <img src="~/Content/images/en/services/Rectangle 9 (1).png" alt="مقارنة CME مقابل CPD" class="replacement-image" />
+</div>
+
+@Html.Partial("footerAr")
+
+@section scripts {
+    <script>(function () {
+    var observed = new Set();
+
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            if (observed.has(el)) return;
+            observed.add(el);
+            el.classList.add('visible');
+            io.unobserve(el);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    var selectors = [
+        '.service-card',
+        '.service-image',
+        '.service-description',
+        '.cme-cpd-diff-section',
+        '.diff-block',
+        '.diff-highlight',
+        '.diff-text',
+        '.diff-question',
+        '.replacement-image'
+    ];
+
+    selectors.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+            io.observe(el);
+        });
+    });
+
+    // Fallback for browsers without IntersectionObserver
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll(selectors.join(',')).forEach(function (el) {
+            el.classList.add('visible');
+        });
+    }
+})();</script>
+}

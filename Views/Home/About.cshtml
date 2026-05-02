@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+    Layout = "~/Views/Shared/_Layout_Header.cshtml";
+}
+
+<link rel="stylesheet" href="~/Content/css/about.css" />
+
+<div class="about-page">
+
+    <!-- Header Section -->
+    <div class="about-header anim">
+        <p class="about-label">About</p>
+        <h2 class="about-title">
+            <span class="about-title-light">Infinity</span>
+            <span class="about-title-bold"> Medical Training</span>
+        </h2>
+    </div>
+
+    <!-- Introduction Paragraph -->
+    <div class="intro-paragraph anim">
+        <p class="intro-text">
+            Infinity Medical Training is a trusted partner delivering end-to-end medical events management, premium medical content, accreditation services, and scientific publication support. We empower healthcare professionals, medical institutions, and academic bodies with integrated solutions that enhance knowledge, visibility, and impact.
+        </p>
+    </div>
+
+    <!-- First Video -->
+    <div class="video-container anim">
+        <video autoplay muted loop playsinline class="about-video">
+            <source src="~/Content/videos/en/About Us/Comp3_1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="fullwidth-strip">
+        <img src="~/Content/images/en/about us/Rectangle 9.jpg" alt="Specializing" />
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="vision-mission-row">
+
+        <!-- Vision -->
+        <div class="vm-card anim-left">
+            <img src="~/Content/images/en/about us/steptodown.com726264 1.jpg" alt="Vision Image" class="vm-img" />
+            <div class="vm-overlay vm-overlay--white">
+                <h3 class="vm-title">Our Vision:</h3>
+                <p class="vm-text">
+                    To be the leading partner in end-to-end medical events management, accredited education, and scientific publishing. We empower healthcare professionals with innovative, credible, and high-impact solutions—driven by excellence, precision, and client success.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mission -->
+        <div class="vm-card anim-right">
+            <img src="~/Content/images/en/about us/steptodown.com331427 1.jpg" alt="Mission Image" class="vm-img" />
+            <div class="vm-overlay vm-overlay--blue">
+                <h3 class="vm-title">Our Mission:</h3>
+                <p class="vm-text">
+                    To provide seamless medical events management, high-quality accredited education, and trusted scientific publishing. Through innovative, impact-driven solutions, we empower healthcare professionals and institutions to achieve excellence and drive meaningful progress in healthcare globally.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Values Title -->
+    <h3 class="values-title anim">Our Values:</h3>
+
+    <!-- Values Video -->
+    <div class="video-container anim">
+        <video autoplay muted loop playsinline class="about-video">
+            <source src="~/Content/videos/en/About Us/our values EN.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="fullwidth-strip">
+        <img src="~/Content/images/en/about us/steptodown.com283323 1.jpg" alt="Full Width" />
+    </div>
+
+    <!-- Values Text -->
+    <div class="values-text anim">
+        <p>
+            At Infinity Medical Training, we are a trusted partner for comprehensive medical events management, accredited education, and career advancement solutions for healthcare professionals across the GCC and beyond.
+        </p>
+        <p>
+            Our team continuously integrates the latest in medical specialty training with customized pathways, supporting every professional—from interns to senior HCPs—in achieving excellence.
+        </p>
+        <p>
+            Through our innovative digital platform, we deliver accredited CME modules and online learning, while our end-to-end events services create impactful experiences for healthcare institutions and professionals.
+        </p>
+        <p>We combine education, events, and professional growth to empower HCPs, helping them reach their full potential—because at Infinity Medical Training, we develop wings for your dreams.</p>
+    </div>
+
+</div>
+
+@Html.Partial("~/Views/Home/footer.cshtml")
+
+@section scripts {
+    <script>
+        (function () {
+            var targets = document.querySelectorAll('.anim, .anim-left, .anim-right');
+
+            if (!targets.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                targets.forEach(function (el) { el.classList.add('visible'); });
+                return;
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1,       
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            targets.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
+}

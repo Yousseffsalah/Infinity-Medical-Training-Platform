@@ -1,0 +1,541 @@
+﻿* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Alexandria', sans-serif;
+	background: #ffffff;
+	overflow-x: hidden;
+}
+
+.services-section {
+	padding: 60px 80px;
+}
+
+.services-title {
+	color: #175BA7;
+	font-size: 3.5rem;
+	font-weight: 900;
+	margin-bottom: 60px;
+	text-align: left;
+	padding-left: 100px;
+}
+
+.services-cards {
+	display: flex;
+	gap: 50px;
+	margin-bottom: 60px;
+	flex-wrap: wrap;
+}
+
+.service-card {
+	flex: 1;
+	min-width: 300px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.service-button {
+	padding: 14px 35px;
+	border-radius: 50px;
+	font-weight: 700;
+	font-size: 1.3rem;
+	border: none;
+	cursor: pointer;
+	margin-bottom: 25px;
+	transition: all 0.3s ease;
+	text-decoration: none;
+	display: inline-block;
+	text-align: center;
+}
+
+	.service-button.btn-green {
+		background-color: #C8D952;
+		color: #175BA7;
+	}
+
+		.service-button.btn-green:hover {
+			background-color: #175BA7;
+			color: #C8D952;
+		}
+
+	.service-button.btn-blue {
+		background-color: #175BA7;
+		color: white;
+	}
+
+		.service-button.btn-blue:hover {
+			background-color: white;
+			color: #175BA7;
+			border: 2px solid #175BA7;
+		}
+
+.service-image {
+	width: 100%;
+	max-width: 550px;
+	margin-bottom: 20px;
+	object-fit: cover;
+	border-radius: 16px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+	transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.service-description {
+	font-size: 1.1rem;
+	color: #4a5568;
+	line-height: 1.7;
+	text-align: center;
+	max-width: 550px;
+	margin-top: 10px;
+}
+
+.cme-cpd-diff-section {
+	width: 100%;
+	background-color: #EDEDED;
+	padding: 60px 20px;
+	margin: 40px 0;
+}
+
+.cme-cpd-diff-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.cme-cpd-diff-title {
+	color: #175BA7;
+	font-size: 2.5rem;
+	font-weight: 500;
+	margin: 0;
+	line-height: 1.3;
+}
+
+.diff-block {
+	display: block;
+	font-size: 2.8rem;
+	font-weight: 800;
+	margin: 10px 0;
+}
+
+.diff-highlight {
+	font-weight: 900;
+	font-size: 2.8rem;
+}
+
+.diff-text {
+	font-size: 2.5rem;
+	font-weight: 500;
+}
+
+.diff-question {
+	font-size: 2.8rem;
+	font-weight: 800;
+}
+
+.replacement-image {
+	width: 100%;
+	max-width: 1400px;
+	height: auto;
+	display: block;
+	margin: 50px auto 0 auto;
+	border-radius: 24px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== SMOOTH ENTRANCE ANIMATIONS ========== */
+
+/* Keyframes */
+@keyframes fadeInUp {
+	0% {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeInLeft {
+	0% {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes scaleIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* تطبيق الأنيميشن على كل العناصر */
+.services-title {
+	animation: fadeInUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0s forwards;
+}
+
+.service-card {
+	animation: fadeInUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+	.service-card:nth-child(1) {
+		animation-delay: 0.1s;
+	}
+
+	.service-card:nth-child(2) {
+		animation-delay: 0.25s;
+	}
+
+	.service-card:nth-child(3) {
+		animation-delay: 0.4s;
+	}
+
+.service-image {
+	animation: scaleIn 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+.service-card:nth-child(1) .service-image {
+	animation-delay: 0.2s;
+}
+
+.service-card:nth-child(2) .service-image {
+	animation-delay: 0.35s;
+}
+
+.service-card:nth-child(3) .service-image {
+	animation-delay: 0.5s;
+}
+
+.service-button {
+	animation: scaleIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+.service-card:nth-child(1) .service-button {
+	animation-delay: 0.25s;
+}
+
+.service-card:nth-child(2) .service-button {
+	animation-delay: 0.4s;
+}
+
+.service-card:nth-child(3) .service-button {
+	animation-delay: 0.55s;
+}
+
+.service-description {
+	animation: fadeInLeft 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+.service-card:nth-child(1) .service-description {
+	animation-delay: 0.3s;
+}
+
+.service-card:nth-child(2) .service-description {
+	animation-delay: 0.45s;
+}
+
+.service-card:nth-child(3) .service-description {
+	animation-delay: 0.6s;
+}
+
+.cme-cpd-diff-section {
+	animation: fadeInUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.5s forwards;
+}
+
+.cme-cpd-diff-title {
+	animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.6s forwards;
+}
+
+.diff-block {
+	animation: fadeInLeft 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+	.diff-block:nth-child(1) {
+		animation-delay: 0.7s;
+	}
+
+	.diff-block:nth-child(2) {
+		animation-delay: 0.8s;
+	}
+
+	.diff-block:nth-child(3) {
+		animation-delay: 0.9s;
+	}
+
+	.diff-block:nth-child(4) {
+		animation-delay: 1s;
+	}
+
+.replacement-image {
+	animation: scaleIn 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) 1.1s forwards;
+}
+
+/* Hover effects */
+.service-card {
+	transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+	.service-card:hover {
+		transform: translateY(-8px);
+	}
+
+		.service-card:hover .service-image {
+			transform: scale(1.02);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+		}
+
+/* Ripple effect for buttons */
+.service-button {
+	position: relative;
+	overflow: hidden;
+}
+
+.ripple {
+	position: absolute;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.6);
+	transform: scale(0);
+	animation: rippleEffect 0.6s linear;
+	pointer-events: none;
+}
+
+@keyframes rippleEffect {
+	to {
+		transform: scale(4);
+		opacity: 0;
+	}
+}
+
+/* للتوافق مع المتصفحات القديمة */
+.services-title,
+.service-card,
+.service-image,
+.service-button,
+.service-description,
+.cme-cpd-diff-section,
+.cme-cpd-diff-title,
+.diff-block,
+.replacement-image {
+	opacity: 1;
+}
+
+@media (max-width: 1200px) {
+	.services-section {
+		padding: 50px 60px;
+	}
+
+	.services-title {
+		font-size: 3rem;
+		padding-left: 60px;
+	}
+
+	.service-button {
+		font-size: 1.2rem;
+		padding: 12px 30px;
+	}
+
+	.service-description {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 1024px) {
+	.services-section {
+		padding: 45px 50px;
+	}
+
+	.services-title {
+		font-size: 2.8rem;
+		padding-left: 40px;
+	}
+
+	.service-button {
+		font-size: 1.1rem;
+		padding: 10px 28px;
+	}
+
+	.service-description {
+		font-size: 0.95rem;
+	}
+}
+
+@media (max-width: 900px) {
+	.services-section {
+		padding: 40px 40px;
+	}
+
+	.services-title {
+		font-size: 2.5rem;
+		padding-left: 20px;
+	}
+
+	.services-cards {
+		gap: 40px;
+	}
+}
+
+@media (max-width: 768px) {
+	.services-section {
+		padding: 35px 25px;
+	}
+
+	.services-title {
+		font-size: 2rem;
+		padding-left: 0;
+		text-align: center;
+		margin-bottom: 40px;
+	}
+
+	.services-cards {
+		flex-direction: column;
+		gap: 50px;
+	}
+
+	.service-card {
+		width: 100%;
+	}
+
+	.service-button {
+		font-size: 1rem;
+		padding: 10px 25px;
+	}
+
+	.service-description {
+		font-size: 0.9rem;
+	}
+
+	.cme-cpd-diff-section {
+		padding: 45px 15px;
+	}
+
+	.cme-cpd-diff-title {
+		font-size: 1.8rem;
+	}
+
+	.diff-block {
+		font-size: 1.8rem;
+		margin: 8px 0;
+	}
+
+	.diff-highlight {
+		font-size: 2rem;
+	}
+
+	.diff-text {
+		font-size: 1.6rem;
+	}
+
+	.diff-question {
+		font-size: 2rem;
+	}
+
+	.replacement-image {
+		margin-top: 35px;
+	}
+}
+
+@media (max-width: 600px) {
+	.services-section {
+		padding: 30px 18px;
+	}
+
+	.services-title {
+		font-size: 1.7rem;
+	}
+
+	.service-button {
+		font-size: 0.9rem;
+		padding: 8px 22px;
+	}
+
+	.service-description {
+		font-size: 0.85rem;
+	}
+
+	.cme-cpd-diff-section {
+		padding: 35px 12px;
+	}
+
+	.cme-cpd-diff-title {
+		font-size: 1.4rem;
+	}
+
+	.diff-block {
+		font-size: 1.4rem;
+		margin: 6px 0;
+	}
+
+	.diff-highlight {
+		font-size: 1.6rem;
+	}
+
+	.diff-text {
+		font-size: 1.3rem;
+	}
+
+	.diff-question {
+		font-size: 1.6rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.services-section {
+		padding: 25px 14px;
+	}
+
+	.services-title {
+		font-size: 1.5rem;
+	}
+
+	.service-button {
+		font-size: 0.85rem;
+		padding: 8px 18px;
+	}
+
+	.service-description {
+		font-size: 0.8rem;
+	}
+
+	.cme-cpd-diff-section {
+		padding: 30px 10px;
+	}
+
+	.cme-cpd-diff-title {
+		font-size: 1.2rem;
+	}
+
+	.diff-block {
+		font-size: 1.2rem;
+	}
+
+	.diff-highlight {
+		font-size: 1.4rem;
+	}
+
+	.diff-text {
+		font-size: 1.1rem;
+	}
+
+	.diff-question {
+		font-size: 1.4rem;
+	}
+
+	.replacement-image {
+		border-radius: 16px;
+	}
+}
